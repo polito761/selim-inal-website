@@ -159,7 +159,8 @@
         title: "General Relationship Code: A Law Book for Interpersonal Connections",
         author: "by Selim Inal",
         desc: "A lighthearted yet structured look at human relationships through clear paragraphs—a modern law book about closeness, expectations, and everything in between.",
-        btn: "View on Amazon"
+        btn: "View on Amazon",
+        href: "https://www.amazon.de/General-Relationship-Code-Selim-Inal/dp/B0HKV5KPW6"
       },
       {
         title: "Wikipedia RPG",
@@ -172,7 +173,8 @@
         title: "Allgemeines Beziehungsgesetzbuch: Ein Gesetzbuch für zwischenmenschliche Verbindungen",
         author: "von Selim Inal",
         desc: "Zwischenmenschliche Beziehungen mit einem Augenzwinkern und klaren Paragrafen betrachtet – ein modernes Gesetzbuch über Nähe, Erwartungen und all das, was zwischen Menschen passiert.",
-        btn: "Auf Amazon ansehen"
+        btn: "Auf Amazon ansehen",
+        href: "https://amzn.eu/d/0gf4ubMh"
       },
       {
         title: "Wikipedia RPG",
@@ -190,6 +192,8 @@
       if (authorEl && c.author) authorEl.textContent = c.author;
       const descEl = card.querySelector(".project-description");
       if (descEl && c.desc) descEl.textContent = c.desc;
+      const btnLink = card.querySelector(".project-actions a.btn");
+      if (btnLink && c.href) btnLink.href = c.href;
       const btnSpan = card.querySelector(".project-actions .btn span");
       if (btnSpan && c.btn) btnSpan.textContent = c.btn;
     });
