@@ -79,15 +79,15 @@
       heroSlogan: "Ideas, projects & everything created in between.",
       heroPrimary: "View Projects",
       heroGhost: "About Me",
-      aboutEyebrow: "01 / About Me",
+      aboutEyebrow: "About Me",
       aboutHeading: "Writing, Building, Experimenting.",
       aboutText:
         "I'm Selim. I write books, build small games, and enjoy trying out new ideas on the web. Whatever I enjoy making—and whatever turns out well—ends up here.",
       pills: ["Books & Writing", "Games & Interactive", "Music & Sound", "Experiments & Tools"],
-      projectsEyebrow: "02 / Projects",
+      projectsEyebrow: "Projects",
       projectsHeading: "Selection & Releases",
       tabs: ["All", "Book", "Games", "Music", "Other"],
-      linksEyebrow: "03 / Social Media & Links",
+      linksEyebrow: "Social Media & Links",
       linksHeading: "Connect & Follow",
       linksSubtitle: "All platforms and channels at a glance — updates, thoughts, and new releases."
     },
@@ -97,15 +97,15 @@
       heroSlogan: "Ideen, Projekte & alles, was dazwischen entsteht.",
       heroPrimary: "Projekte ansehen",
       heroGhost: "Über mich",
-      aboutEyebrow: "01 / Über mich",
+      aboutEyebrow: "Über mich",
       aboutHeading: "Schreiben, Bauen, Ausprobieren.",
       aboutText:
         "Ich bin Selim. Ich schreibe Bücher, baue kleine Spiele und probiere gerne neue Ideen im Web aus. Was mir Spaß macht und am Ende funktioniert, landet hier auf dieser Seite.",
       pills: ["Bücher & Texte", "Spiele & Interaktives", "Musik & Sound", "Experimente & Tools"],
-      projectsEyebrow: "02 / Projekte",
+      projectsEyebrow: "Projekte",
       projectsHeading: "Auswahl & Veröffentlichungen",
       tabs: ["Alle", "Buch", "Spiele", "Musik", "Sonstiges"],
-      linksEyebrow: "03 / Social Media & Links",
+      linksEyebrow: "Social Media & Links",
       linksHeading: "Vernetzen & Folgen",
       linksSubtitle: "Alle Plattformen und Kanäle auf einen Blick – hier teile ich Updates, Gedanken und neue Releases."
     }
