@@ -884,3 +884,17 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* --- Mobile Polish --- */
+html, body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 640px) {
+  input,
+  textarea,
+  button,
+  .btn {
+    font-size: 16px;
+  }
+}
