@@ -86,7 +86,7 @@
       pills: ["Books & Writing", "Games & Interactive", "Music & Sound", "Experiments & Tools"],
       projectsEyebrow: "Projects",
       projectsHeading: "Selection & Releases",
-      tabs: ["All", "Book", "Games", "Music", "Other"],
+      tabs: ["All", "Book", "Games", "Other"],
       linksEyebrow: "Social Media & Links",
       linksHeading: "Connect & Follow",
       linksSubtitle: "All platforms and channels at a glance — updates, thoughts, and new releases."
@@ -104,7 +104,7 @@
       pills: ["Bücher & Texte", "Spiele & Interaktives", "Musik & Sound", "Experimente & Tools"],
       projectsEyebrow: "Projekte",
       projectsHeading: "Auswahl & Veröffentlichungen",
-      tabs: ["Alle", "Buch", "Spiele", "Musik", "Sonstiges"],
+      tabs: ["Alle", "Buch", "Spiele", "Sonstiges"],
       linksEyebrow: "Social Media & Links",
       linksHeading: "Vernetzen & Folgen",
       linksSubtitle: "Alle Plattformen und Kanäle auf einen Blick – hier teile ich Updates, Gedanken und neue Releases."
