@@ -80,9 +80,9 @@
       heroPrimary: "View Projects",
       heroGhost: "About Me",
       aboutEyebrow: "01 / About Me",
-      aboutHeading: "Interdisciplinary by conviction.",
+      aboutHeading: "Writing, Building, Experimenting.",
       aboutText:
-        "As an author, developer, and creator, I combine storytelling, software development, and design. Whether interactive web experiences, indie games, or books—at the core is always the joy of turning ideas into clean, tangible experiences. Here you'll find selected works, ongoing experiments, and latest releases.",
+        "I'm Selim. I write books, build small games, and enjoy trying out new ideas on the web. Whatever I enjoy making—and whatever turns out well—ends up here.",
       pills: ["Books & Writing", "Games & Interactive", "Music & Sound", "Experiments & Tools"],
       projectsEyebrow: "02 / Projects",
       projectsHeading: "Selection & Releases",
@@ -98,9 +98,9 @@
       heroPrimary: "Projekte ansehen",
       heroGhost: "Über mich",
       aboutEyebrow: "01 / Über mich",
-      aboutHeading: "Interdisziplinär aus Überzeugung.",
+      aboutHeading: "Schreiben, Bauen, Ausprobieren.",
       aboutText:
-        "Als Autor, Entwickler und Kreativer verbinde ich Storytelling, Softwareentwicklung und Design. Ob interaktive Web-Erlebnisse, eigene Spieleprojekte oder Bücher – im Mittelpunkt steht für mich die Freude daran, Ideen sauber umzusetzen und für andere erlebbar zu machen. Auf dieser Seite finden sich ausgewählte Arbeiten, laufende Experimente und aktuelle Veröffentlichungen.",
+        "Ich bin Selim. Ich schreibe Bücher, baue kleine Spiele und probiere gerne neue Ideen im Web aus. Was mir Spaß macht und am Ende funktioniert, landet hier auf dieser Seite.",
       pills: ["Bücher & Texte", "Spiele & Interaktives", "Musik & Sound", "Experimente & Tools"],
       projectsEyebrow: "02 / Projekte",
       projectsHeading: "Auswahl & Veröffentlichungen",
@@ -162,5 +162,30 @@
   toggleBtn.addEventListener("click", () => {
     const next = document.documentElement.lang === "en" ? "de" : "en";
     applyLang(next);
+  });
+})();
+
+// --- Private About Unlock (8-digit code) ---
+(() => {
+  const unlockBtn = document.getElementById("unlock-btn");
+  const privateBox = document.getElementById("private-about");
+  if (!unlockBtn || !privateBox) return;
+
+  const ACCESS_CODE = "28082026";
+
+  unlockBtn.addEventListener("click", () => {
+    if (!privateBox.hidden) {
+      privateBox.hidden = true;
+      unlockBtn.textContent = "🔒";
+      return;
+    }
+    const entered = window.prompt("Bitte 8-stelligen Code eingeben:");
+    if (entered === null) return;
+    if (entered.trim() === ACCESS_CODE) {
+      privateBox.hidden = false;
+      unlockBtn.textContent = "🔓";
+    } else {
+      window.alert("Falscher Code.");
+    }
   });
 })();
