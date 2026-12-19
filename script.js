@@ -242,3 +242,19 @@
     }
   });
 })();
+
+// --- Contact Form ---
+(() => {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("contact-name")?.value.trim() || "";
+    const email = document.getElementById("contact-email")?.value.trim() || "";
+    const msg = document.getElementById("contact-message")?.value.trim() || "";
+    const subject = encodeURIComponent(`Nachricht von ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nE-Mail: ${email}\n\n${msg}`);
+    window.location.href = `mailto:inal.selim2888@gmail.com?subject=${subject}&body=${body}`;
+  });
+})();
