@@ -153,6 +153,55 @@
     const linksSub = document.querySelector("#links .section-subtitle");
     if (linksSub) linksSub.textContent = t.linksSubtitle;
 
+    const projectCards = document.querySelectorAll(".project-card");
+    const enCards = [
+      {
+        title: "General Relationship Code: A Law Book for Interpersonal Connections",
+        author: "by Selim Inal",
+        desc: "A lighthearted yet structured look at human relationships through clear paragraphs—a modern law book about closeness, expectations, and everything in between.",
+        btn: "View on Amazon"
+      },
+      {
+        title: "Wikipedia RPG",
+        desc: "An interactive browser RPG built around Wikipedia articles—explore topics, master connections, and rediscover knowledge playfully.",
+        btn: "Play Now"
+      }
+    ];
+    const deCards = [
+      {
+        title: "Allgemeines Beziehungsgesetzbuch: Ein Gesetzbuch für zwischenmenschliche Verbindungen",
+        author: "von Selim Inal",
+        desc: "Zwischenmenschliche Beziehungen mit einem Augenzwinkern und klaren Paragrafen betrachtet – ein modernes Gesetzbuch über Nähe, Erwartungen und all das, was zwischen Menschen passiert.",
+        btn: "Auf Amazon ansehen"
+      },
+      {
+        title: "Wikipedia RPG",
+        desc: "Ein interaktives Browser-Rollenspiel rund um Wikipedia-Artikel – erkunde Themen, meistere Verknüpfungen und entdecke Wissen spielerisch neu.",
+        btn: "Jetzt spielen"
+      }
+    ];
+    const cardData = lang === "en" ? enCards : deCards;
+    cardData.forEach((c, idx) => {
+      const card = projectCards[idx];
+      if (!card) return;
+      const titleEl = card.querySelector(".project-title");
+      if (titleEl && c.title) titleEl.textContent = c.title;
+      const authorEl = card.querySelector(".project-author");
+      if (authorEl && c.author) authorEl.textContent = c.author;
+      const descEl = card.querySelector(".project-description");
+      if (descEl && c.desc) descEl.textContent = c.desc;
+      const btnSpan = card.querySelector(".project-actions .btn span");
+      if (btnSpan && c.btn) btnSpan.textContent = c.btn;
+    });
+
+    const footerP = document.querySelector(".footer-inner p");
+    if (footerP) {
+      const yr = new Date().getFullYear();
+      footerP.innerHTML = lang === "en"
+        ? `© <span id="current-year">${yr}</span> Selim Inal. Ideas, projects &amp; everything in between.`
+        : `© <span id="current-year">${yr}</span> Selim Inal. Ideen, Projekte &amp; alles dazwischen.`;
+    }
+
     localStorage.setItem("site_lang", lang);
   }
 
