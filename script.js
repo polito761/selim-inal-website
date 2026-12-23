@@ -90,7 +90,7 @@
       linksEyebrow: "Social Media & Links",
       linksHeading: "Connect & Follow",
       linksSubtitle: "All platforms and channels at a glance — updates, thoughts, and new releases.",
-      socialToggle: "Show Social Media & Links"
+      socialToggle: "Social Media"
     },
     de: {
       nav: ["Über mich", "Projekte", "Links"],
@@ -109,7 +109,7 @@
       linksEyebrow: "Social Media & Links",
       linksHeading: "Vernetzen & Folgen",
       linksSubtitle: "Alle Plattformen und Kanäle auf einen Blick – hier teile ich Updates, Gedanken und neue Releases.",
-      socialToggle: "Social Media & Links anzeigen"
+      socialToggle: "Social Media"
     }
   };
 
