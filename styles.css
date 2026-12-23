@@ -918,3 +918,70 @@ html {
   outline: 2px solid #f5c542;
   outline-offset: 3px;
 }
+
+/* --- Collapsible Social Media & Links --- */
+.social-accordion {
+  margin-top: 0.5rem;
+}
+
+.social-accordion-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.social-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.social-accordion-summary:hover,
+.social-accordion-summary:focus-visible {
+  background: var(--bg-card-hover);
+  border-color: var(--border-accent);
+  box-shadow: 0 12px 28px -18px rgba(59, 130, 246, 0.45);
+}
+
+.social-accordion-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.social-accordion-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.14);
+  color: var(--accent-light);
+}
+
+.social-accordion-chevron {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  transition: transform 0.2s ease, color var(--transition);
+}
+
+.social-accordion[open] .social-accordion-chevron {
+  transform: rotate(180deg);
+  color: var(--accent-light);
+}
+
+.social-accordion[open] .social-grid {
+  margin-top: 1rem;
+}

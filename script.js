@@ -89,7 +89,8 @@
       tabs: ["All", "Book", "Games", "Other"],
       linksEyebrow: "Social Media & Links",
       linksHeading: "Connect & Follow",
-      linksSubtitle: "All platforms and channels at a glance — updates, thoughts, and new releases."
+      linksSubtitle: "All platforms and channels at a glance — updates, thoughts, and new releases.",
+      socialToggle: "Show Social Media & Links"
     },
     de: {
       nav: ["Über mich", "Projekte", "Links"],
@@ -107,7 +108,8 @@
       tabs: ["Alle", "Buch", "Spiele", "Sonstiges"],
       linksEyebrow: "Social Media & Links",
       linksHeading: "Vernetzen & Folgen",
-      linksSubtitle: "Alle Plattformen und Kanäle auf einen Blick – hier teile ich Updates, Gedanken und neue Releases."
+      linksSubtitle: "Alle Plattformen und Kanäle auf einen Blick – hier teile ich Updates, Gedanken und neue Releases.",
+      socialToggle: "Social Media & Links anzeigen"
     }
   };
 
@@ -152,6 +154,8 @@
     if (linksHeading) linksHeading.textContent = t.linksHeading;
     const linksSub = document.querySelector("#links .section-subtitle");
     if (linksSub) linksSub.textContent = t.linksSubtitle;
+    const socialToggleLabel = document.getElementById("social-accordion-label");
+    if (socialToggleLabel && t.socialToggle) socialToggleLabel.textContent = t.socialToggle;
 
     const projectCards = document.querySelectorAll(".project-card");
     const enCards = [
