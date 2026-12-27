@@ -1,264 +1,454 @@
 (() => {
+  "use strict";
+
+  const root = document.documentElement;
+  root.classList.add("js-ready");
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const supportsFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  /* --------------------------------------------------------------------------
+     1. Aktuelles Jahr im Footer
+     -------------------------------------------------------------------------- */
   const yearEl = document.getElementById("current-year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // Mobile Navigation
+  /* --------------------------------------------------------------------------
+     2. Scroll-Progress & Header-Zustand (rAF-gedrosselt)
+     -------------------------------------------------------------------------- */
+  const header = document.querySelector(".site-header");
+  const progressBar = document.getElementById("scroll-progress");
+  let scrollTicking = false;
+
+  const updateScrollUI = () => {
+    scrollTicking = false;
+    const scrollY = window.scrollY || window.pageYOffset;
+
+    if (header) {
+      header.classList.toggle("is-scrolled", scrollY > 18);
+    }
+
+    if (progressBar) {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(Math.max(scrollY / scrollable, 0), 1) : 0;
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateScrollUI);
+      }
+    },
+    { passive: true }
+  );
+  updateScrollUI();
+
+  /* --------------------------------------------------------------------------
+     3. Mobile Navigation (inkl. Click-Outside, Escape & dynamischem Label)
+     -------------------------------------------------------------------------- */
   const navToggle = document.querySelector(".nav-toggle");
   const primaryNav = document.getElementById("primary-nav");
 
   if (navToggle && primaryNav) {
-    const closeMenu = () => {
-      primaryNav.classList.remove("is-open");
-      navToggle.setAttribute("aria-expanded", "false");
+    const setMenuOpen = (isOpen, returnFocus = false) => {
+      primaryNav.classList.toggle("is-open", isOpen);
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
+      if (!isOpen && returnFocus) {
+        navToggle.focus();
+      }
     };
 
     navToggle.addEventListener("click", () => {
-      const isOpen = primaryNav.classList.toggle("is-open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
+      const nextState = !primaryNav.classList.contains("is-open");
+      setMenuOpen(nextState);
     });
 
     primaryNav.querySelectorAll(".nav-link").forEach((link) => {
-      link.addEventListener("click", closeMenu);
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!primaryNav.classList.contains("is-open")) return;
+      if (header && !header.contains(event.target)) {
+        setMenuOpen(false);
+      }
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
+      if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
+        setMenuOpen(false, true);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 700 && primaryNav.classList.contains("is-open")) {
+        setMenuOpen(false);
       }
     });
   }
 
-  // Projekt-Filter-Tabs
+  /* --------------------------------------------------------------------------
+     4. Projekt-Filter-Tabs (WAI-ARIA Tablist, Live-Zähler, gleitender Indikator)
+     -------------------------------------------------------------------------- */
   const filterTabs = Array.from(document.querySelectorAll(".filter-tab"));
+  const filterIndicator = document.getElementById("filter-indicator");
+  const projectsPanel = document.getElementById("projects-panel");
   const projectCards = Array.from(document.querySelectorAll(".project-card"));
   const emptyState = document.getElementById("empty-state");
+  const filterStatus = document.getElementById("filter-status");
 
-  const applyFilter = (category) => {
+  const updateTabCounts = () => {
+    const counts = { alle: projectCards.length };
+    projectCards.forEach((card) => {
+      const cat = card.dataset.category || "sonstiges";
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+
+    document.querySelectorAll("[data-count-for]").forEach((badge) => {
+      const key = badge.getAttribute("data-count-for") || "";
+      badge.textContent = String(counts[key] ?? 0);
+    });
+  };
+
+  const filterBar = document.querySelector(".filter-bar");
+
+  const positionIndicator = (activeTab, ensureVisible = false) => {
+    if (!filterIndicator || !activeTab) return;
+    filterIndicator.style.width = `${activeTab.offsetWidth}px`;
+    filterIndicator.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+    filterIndicator.classList.add("is-ready");
+
+    if (ensureVisible && filterBar && filterBar.scrollWidth > filterBar.clientWidth) {
+      const targetLeft =
+        activeTab.offsetLeft - (filterBar.clientWidth - activeTab.offsetWidth) / 2;
+      filterBar.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+      });
+    }
+  };
+
+  const activateFilter = (category, { animate = true, announce = false, updateUrl = false } = {}) => {
+    const targetTab =
+      filterTabs.find((tab) => tab.dataset.filter === category) || filterTabs[0];
+    if (!targetTab) return;
+
+    const activeCategory = targetTab.dataset.filter || "alle";
+
+    filterTabs.forEach((tab) => {
+      const isCurrent = tab === targetTab;
+      tab.classList.toggle("is-active", isCurrent);
+      tab.setAttribute("aria-selected", String(isCurrent));
+      tab.tabIndex = isCurrent ? 0 : -1;
+    });
+
+    if (projectsPanel) {
+      projectsPanel.setAttribute("aria-labelledby", targetTab.id);
+    }
+
     let visibleCount = 0;
+    let visibleSlotCount = 0;
 
     projectCards.forEach((card) => {
       const cardCategory = card.dataset.category || "";
-      const matches = category === "alle" || cardCategory === category;
+      const matches = activeCategory === "alle" || cardCategory === activeCategory;
+
       card.classList.toggle("is-hidden", !matches);
+      card.classList.remove("is-entering");
+
       if (matches) {
         visibleCount += 1;
+        if (card.classList.contains("project-card--slot")) {
+          visibleSlotCount += 1;
+        }
+        // Reveal sicherstellen, auch wenn Karte erst nach Filterung sichtbar wird
+        card.classList.add("is-visible");
+
+        if (animate && !prefersReducedMotion.matches) {
+          void card.offsetWidth;
+          card.style.animationDelay = `${Math.min((visibleCount - 1) * 45, 180)}ms`;
+          card.classList.add("is-entering");
+        }
       }
     });
+
+    if (projectsPanel) {
+      projectsPanel.dataset.singleSlot = visibleSlotCount === 1 ? "true" : "false";
+    }
 
     if (emptyState) {
       emptyState.hidden = visibleCount > 0;
     }
+
+    positionIndicator(targetTab, announce);
+
+    if (announce && filterStatus) {
+      const label = targetTab.querySelector("span")?.textContent || activeCategory;
+      const noun = visibleCount === 1 ? "Projekt" : "Projekte";
+      filterStatus.textContent = `Kategorie ${label} ausgewählt: ${visibleCount} ${noun} angezeigt.`;
+    }
+
+    if (updateUrl && window.history && typeof window.history.replaceState === "function") {
+      try {
+        const url = new URL(window.location.href);
+        if (activeCategory === "alle") {
+          url.searchParams.delete("kategorie");
+        } else {
+          url.searchParams.set("kategorie", activeCategory);
+        }
+        window.history.replaceState(null, "", url.toString());
+      } catch {
+        // file:// oder eingeschränkte Origins sicher ignorieren
+      }
+    }
   };
 
-  filterTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const selectedFilter = tab.dataset.filter || "alle";
+  if (filterTabs.length > 0) {
+    updateTabCounts();
 
-      filterTabs.forEach((otherTab) => {
-        const isCurrent = otherTab === tab;
-        otherTab.classList.toggle("is-active", isCurrent);
-        otherTab.setAttribute("aria-selected", String(isCurrent));
+    filterTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        activateFilter(tab.dataset.filter || "alle", {
+          animate: true,
+          announce: true,
+          updateUrl: true,
+        });
       });
 
-      applyFilter(selectedFilter);
-    });
-  });
-})();
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = -1;
+        if (event.key === "ArrowRight") {
+          nextIndex = (index + 1) % filterTabs.length;
+        } else if (event.key === "ArrowLeft") {
+          nextIndex = (index - 1 + filterTabs.length) % filterTabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = filterTabs.length - 1;
+        }
 
-// --- Language Switcher (DE / EN) ---
-(() => {
-  const toggleBtn = document.getElementById("lang-toggle");
-  if (!toggleBtn) return;
-
-  const translations = {
-    en: {
-      nav: ["About", "Projects", "Links"],
-      heroBadge: "Creator Hub & Portfolio",
-      heroSlogan: "Ideas, projects & everything created in between.",
-      heroPrimary: "View Projects",
-      heroGhost: "About Me",
-      aboutEyebrow: "About Me",
-      aboutHeading: "Writing, Building, Experimenting.",
-      aboutText:
-        "I'm Selim. I write books, build small games, and enjoy trying out new ideas on the web. Whatever I enjoy making—and whatever turns out well—ends up here.",
-      pills: ["Books & Writing", "Games & Interactive", "Music & Sound", "Experiments & Tools"],
-      projectsEyebrow: "Projects",
-      projectsHeading: "Selection & Releases",
-      tabs: ["All", "Book", "Games", "Other"],
-      linksEyebrow: "Social Media & Links",
-      linksHeading: "Connect & Follow",
-      linksSubtitle: "All platforms and channels at a glance — updates, thoughts, and new releases.",
-      socialToggle: "Social Media"
-    },
-    de: {
-      nav: ["Über mich", "Projekte", "Links"],
-      heroBadge: "Creator-Hub & Portfolio",
-      heroSlogan: "Ideen, Projekte & alles, was dazwischen entsteht.",
-      heroPrimary: "Projekte ansehen",
-      heroGhost: "Über mich",
-      aboutEyebrow: "Über mich",
-      aboutHeading: "Schreiben, Bauen, Ausprobieren.",
-      aboutText:
-        "Ich bin Selim. Ich schreibe Bücher, baue kleine Spiele und probiere gerne neue Ideen im Web aus. Was mir Spaß macht und am Ende funktioniert, landet hier auf dieser Seite.",
-      pills: ["Bücher & Texte", "Spiele & Interaktives", "Musik & Sound", "Experimente & Tools"],
-      projectsEyebrow: "Projekte",
-      projectsHeading: "Auswahl & Veröffentlichungen",
-      tabs: ["Alle", "Buch", "Spiele", "Sonstiges"],
-      linksEyebrow: "Social Media & Links",
-      linksHeading: "Vernetzen & Folgen",
-      linksSubtitle: "Alle Plattformen und Kanäle auf einen Blick – hier teile ich Updates, Gedanken und neue Releases.",
-      socialToggle: "Social Media"
-    }
-  };
-
-  function applyLang(lang) {
-    const t = translations[lang] || translations.de;
-    document.documentElement.lang = lang;
-    toggleBtn.textContent = lang === "de" ? "EN" : "DE";
-
-    const navLinks = document.querySelectorAll("#primary-nav .nav-link");
-    navLinks.forEach((el, i) => { if (t.nav[i]) el.textContent = t.nav[i]; });
-
-    const badge = document.querySelector(".hero-badge span:last-child");
-    if (badge) badge.textContent = t.heroBadge;
-    const slogan = document.querySelector(".hero-slogan");
-    if (slogan) slogan.textContent = t.heroSlogan;
-    const heroPrimary = document.querySelector(".hero-actions .btn-primary span");
-    if (heroPrimary) heroPrimary.textContent = t.heroPrimary;
-    const heroGhost = document.querySelector(".hero-actions .btn-ghost");
-    if (heroGhost) heroGhost.textContent = t.heroGhost;
-
-    const aboutEyebrow = document.querySelector("#ueber-mich .section-eyebrow");
-    if (aboutEyebrow) aboutEyebrow.textContent = t.aboutEyebrow;
-    const aboutHeading = document.getElementById("about-heading");
-    if (aboutHeading) aboutHeading.textContent = t.aboutHeading;
-    const aboutText = document.querySelector(".about-text");
-    if (aboutText) aboutText.textContent = t.aboutText;
-    document.querySelectorAll(".interest-pills li").forEach((el, i) => {
-      if (t.pills[i]) el.textContent = t.pills[i];
+        if (nextIndex !== -1) {
+          event.preventDefault();
+          const nextTab = filterTabs[nextIndex];
+          nextTab.focus();
+          activateFilter(nextTab.dataset.filter || "alle", {
+            animate: true,
+            announce: true,
+            updateUrl: true,
+          });
+        }
+      });
     });
 
-    const projEyebrow = document.querySelector("#projekte .section-eyebrow");
-    if (projEyebrow) projEyebrow.textContent = t.projectsEyebrow;
-    const projHeading = document.getElementById("projects-heading");
-    if (projHeading) projHeading.textContent = t.projectsHeading;
-    document.querySelectorAll(".filter-tab").forEach((el, i) => {
-      if (t.tabs[i]) el.textContent = t.tabs[i];
-    });
-
-    const linksEyebrow = document.querySelector("#links .section-eyebrow");
-    if (linksEyebrow) linksEyebrow.textContent = t.linksEyebrow;
-    const linksHeading = document.getElementById("links-heading");
-    if (linksHeading) linksHeading.textContent = t.linksHeading;
-    const linksSub = document.querySelector("#links .section-subtitle");
-    if (linksSub) linksSub.textContent = t.linksSubtitle;
-    const socialToggleLabel = document.getElementById("social-accordion-label");
-    if (socialToggleLabel && t.socialToggle) socialToggleLabel.textContent = t.socialToggle;
-
-    const projectCards = document.querySelectorAll(".project-card");
-    const enCards = [
-      {
-        title: "General Relationship Code: A Law Book for Interpersonal Connections",
-        author: "by Selim Inal",
-        desc: "A lighthearted yet structured look at human relationships through clear paragraphs—a modern law book about closeness, expectations, and everything in between.",
-        btn: "View on Amazon",
-        href: "https://www.amazon.de/General-Relationship-Code-Selim-Inal/dp/B0HKV5KPW6"
-      },
-      {
-        title: "Wikipedia RPG",
-        desc: "An interactive browser RPG built around Wikipedia articles—explore topics, master connections, and rediscover knowledge playfully.",
-        btn: "Play Now"
+    // Optionaler Start-Filter aus URL (?kategorie=buch)
+    let initialCategory = "alle";
+    try {
+      const param = new URLSearchParams(window.location.search).get("kategorie");
+      if (param && filterTabs.some((t) => t.dataset.filter === param)) {
+        initialCategory = param;
       }
-    ];
-    const deCards = [
-      {
-        title: "Allgemeines Beziehungsgesetzbuch: Ein Gesetzbuch für zwischenmenschliche Verbindungen",
-        author: "von Selim Inal",
-        desc: "Zwischenmenschliche Beziehungen mit einem Augenzwinkern und klaren Paragrafen betrachtet – ein modernes Gesetzbuch über Nähe, Erwartungen und all das, was zwischen Menschen passiert.",
-        btn: "Auf Amazon ansehen",
-        href: "https://amzn.eu/d/0gf4ubMh"
-      },
-      {
-        title: "Wikipedia RPG",
-        desc: "Ein interaktives Browser-Rollenspiel rund um Wikipedia-Artikel – erkunde Themen, meistere Verknüpfungen und entdecke Wissen spielerisch neu.",
-        btn: "Jetzt spielen"
-      }
-    ];
-    const cardData = lang === "en" ? enCards : deCards;
-    cardData.forEach((c, idx) => {
-      const card = projectCards[idx];
-      if (!card) return;
-      const titleEl = card.querySelector(".project-title");
-      if (titleEl && c.title) titleEl.textContent = c.title;
-      const authorEl = card.querySelector(".project-author");
-      if (authorEl && c.author) authorEl.textContent = c.author;
-      const descEl = card.querySelector(".project-description");
-      if (descEl && c.desc) descEl.textContent = c.desc;
-      const btnLink = card.querySelector(".project-actions a.btn");
-      if (btnLink && c.href) btnLink.href = c.href;
-      const btnSpan = card.querySelector(".project-actions .btn span");
-      if (btnSpan && c.btn) btnSpan.textContent = c.btn;
-    });
-
-    const footerP = document.querySelector(".footer-inner p");
-    if (footerP) {
-      const yr = new Date().getFullYear();
-      footerP.innerHTML = lang === "en"
-        ? `© <span id="current-year">${yr}</span> Selim Inal. Ideas, projects &amp; everything in between.`
-        : `© <span id="current-year">${yr}</span> Selim Inal. Ideen, Projekte &amp; alles dazwischen.`;
+    } catch {
+      initialCategory = "alle";
     }
 
-    localStorage.setItem("site_lang", lang);
+    activateFilter(initialCategory, { animate: false, announce: false, updateUrl: false });
+
+    const repositionActive = () => {
+      const current = filterTabs.find((tab) => tab.classList.contains("is-active"));
+      positionIndicator(current);
+    };
+
+    window.addEventListener("resize", repositionActive);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(repositionActive);
+    }
   }
 
-  const saved = localStorage.getItem("site_lang") || "de";
-  if (saved === "en") applyLang("en");
+  /* --------------------------------------------------------------------------
+     5. Kategorie-Sprunglinks aus Hero & „Über mich“
+     -------------------------------------------------------------------------- */
+  const projectsSection = document.getElementById("projekte");
 
-  toggleBtn.addEventListener("click", () => {
-    const next = document.documentElement.lang === "en" ? "de" : "en";
-    applyLang(next);
+  document.querySelectorAll("[data-jump-filter]").forEach((trigger) => {
+    trigger.addEventListener("click", (event) => {
+      const category = trigger.getAttribute("data-jump-filter");
+      if (!category) return;
+
+      activateFilter(category, { animate: true, announce: true, updateUrl: true });
+
+      const href = trigger.getAttribute("href");
+      const targetEl =
+        href && href.startsWith("#")
+          ? document.querySelector(href)
+          : projectsSection;
+
+      if (targetEl) {
+        event.preventDefault();
+        targetEl.scrollIntoView({
+          behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    });
   });
-})();
 
-// --- Private About Unlock (8-digit code) ---
-(() => {
-  const unlockBtn = document.getElementById("unlock-btn");
-  const privateBox = document.getElementById("private-about");
-  if (!unlockBtn || !privateBox) return;
+  /* --------------------------------------------------------------------------
+     6. Scrollspy für Navigation & Scroll-Reveal
+     -------------------------------------------------------------------------- */
+  const navLinks = Array.from(document.querySelectorAll(".nav-link[data-section]"));
+  const trackedSections = navLinks
+    .map((link) => document.getElementById(link.dataset.section || ""))
+    .filter(Boolean);
 
-  const ACCESS_CODE = "28082026";
+  const setActiveNav = (sectionId) => {
+    navLinks.forEach((link) => {
+      const isMatch = link.dataset.section === sectionId;
+      link.classList.toggle("is-active", isMatch);
+      if (isMatch) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
 
-  unlockBtn.addEventListener("click", () => {
-    if (!privateBox.hidden) {
-      privateBox.hidden = true;
-      unlockBtn.textContent = "🔒";
-      return;
+  if ("IntersectionObserver" in window && trackedSections.length > 0) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveNav(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-22% 0px -55% 0px",
+        threshold: [0.1, 0.35, 0.6],
+      }
+    );
+
+    trackedSections.forEach((section) => spyObserver.observe(section));
+  }
+
+  const revealElements = Array.from(document.querySelectorAll(".reveal"));
+  if (
+    "IntersectionObserver" in window &&
+    !prefersReducedMotion.matches &&
+    revealElements.length > 0
+  ) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        rootMargin: "0px 0px -48px 0px",
+        threshold: 0.08,
+      }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealElements.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* --------------------------------------------------------------------------
+     7. Dezenter Cursor-Spotlight & 3D-Buch-Tilt (nur Desktop / Fine Pointer)
+     -------------------------------------------------------------------------- */
+  const spotlight = document.getElementById("cursor-spotlight");
+  const featuredCard = document.getElementById("buch-highlight");
+  const book3d = document.getElementById("book-3d");
+
+  if (supportsFinePointer.matches && !prefersReducedMotion.matches) {
+    if (spotlight) {
+      let pointerRaf = 0;
+      let latestX = 0;
+      let latestY = 0;
+
+      window.addEventListener(
+        "pointermove",
+        (event) => {
+          latestX = event.clientX;
+          latestY = event.clientY;
+          if (!pointerRaf) {
+            pointerRaf = window.requestAnimationFrame(() => {
+              pointerRaf = 0;
+              spotlight.style.setProperty("--pointer-x", `${latestX}px`);
+              spotlight.style.setProperty("--pointer-y", `${latestY}px`);
+              spotlight.classList.add("is-visible");
+            });
+          }
+        },
+        { passive: true }
+      );
     }
-    const entered = window.prompt("Bitte 8-stelligen Code eingeben:");
-    if (entered === null) return;
-    if (entered.trim() === ACCESS_CODE) {
-      privateBox.hidden = false;
-      unlockBtn.textContent = "🔓";
-    } else {
-      window.alert("Falscher Code.");
+
+    document.querySelectorAll("[data-spotlight]").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--card-x", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--card-y", `${event.clientY - rect.top}px`);
+      });
+    });
+
+    if (featuredCard && book3d) {
+      featuredCard.addEventListener("pointermove", (event) => {
+        const rect = featuredCard.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / rect.width - 0.5;
+        const ny = (event.clientY - rect.top) / rect.height - 0.5;
+        const rotateY = -8 + nx * 12;
+        const rotateX = -ny * 8;
+        book3d.style.transform = `rotateY(${rotateY.toFixed(2)}deg) rotateX(${rotateX.toFixed(2)}deg) translateY(-4px)`;
+      });
+
+      featuredCard.addEventListener("pointerleave", () => {
+        book3d.style.transform = "";
+      });
     }
-  });
-})();
+  }
 
-// --- Contact Form ---
-(() => {
-  const form = document.getElementById("contact-form");
-  if (!form) return;
+  /* --------------------------------------------------------------------------
+     8. Toast für noch nicht verknüpfte Social-Platzhalter (kein toter # Sprung!)
+     -------------------------------------------------------------------------- */
+  const toastEl = document.getElementById("toast");
+  let toastTimer = 0;
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("contact-name")?.value.trim() || "";
-    const email = document.getElementById("contact-email")?.value.trim() || "";
-    const msg = document.getElementById("contact-message")?.value.trim() || "";
-    const subject = encodeURIComponent(`Nachricht von ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nE-Mail: ${email}\n\n${msg}`);
-    window.location.href = `mailto:inal.selim2888@gmail.com?subject=${subject}&body=${body}`;
+  const showToast = (message) => {
+    if (!toastEl) return;
+    window.clearTimeout(toastTimer);
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    window.requestAnimationFrame(() => {
+      toastEl.classList.add("is-visible");
+    });
+
+    toastTimer = window.setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+      window.setTimeout(() => {
+        if (!toastEl.classList.contains("is-visible")) {
+          toastEl.hidden = true;
+        }
+      }, 240);
+    }, 3600);
+  };
+
+  document.querySelectorAll('[data-placeholder="true"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const platform = link.getAttribute("data-platform") || "Dieser Kanal";
+      showToast(`${platform} folgt in Kürze – Link kann jederzeit in index.html hinterlegt werden.`);
+    });
   });
 })();
