@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Selim Inal — Ideen, Projekte &amp; alles dazwischen</title>
+  <title>Selim Inal — Creator-Hub &amp; Portfolio</title>
   <meta
     name="description"
-    content="Persönlicher Creator-Hub &amp; Portfolio von Selim Inal. Ideen, Projekte &amp; alles, was dazwischen entsteht – Bücher, Spiele, Musik und mehr."
+    content="Ideen, Projekte &amp; alles, was dazwischen entsteht. Persönlicher Creator-Hub und Portfolio von Selim Inal."
   />
   <meta name="author" content="Selim Inal" />
   <meta name="theme-color" content="#05070c" />
@@ -16,7 +16,9 @@
   <meta property="og:title" content="Selim Inal — Creator-Hub &amp; Portfolio" />
   <meta property="og:description" content="Ideen, Projekte &amp; alles, was dazwischen entsteht." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://selim-inal-website-me43.vercel.app/" />
   <meta property="og:locale" content="de_DE" />
+  <meta name="twitter:card" content="summary" />
 
   <!-- Inline SVG Favicon (keine 404-Anfrage für /favicon.ico) -->
   <link
@@ -25,7 +27,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%233b82f6' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' letter-spacing='-1' fill='%23f8fafc'%3ESI%3C/text%3E%3Ccircle cx='49' cy='16' r='4' fill='%233b82f6'/%3E%3C/svg%3E"
   />
 
-  <!-- Typografie: Plus Jakarta Sans + Space Grotesk + JetBrains Mono -->
+  <!-- Typografie: Plus Jakarta Sans + Space Grotesk + Instrument Serif + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -44,12 +46,22 @@
           "@type": "Person",
           "@id": "#selim-inal",
           "name": "Selim Inal",
+          "url": "https://selim-inal-website-me43.vercel.app/",
           "description": "Ideen, Projekte & alles, was dazwischen entsteht.",
-          "knowsAbout": ["Bücher", "Spiele", "Musik", "Kreative Projekte"]
+          "sameAs": [
+            "https://github.com/polito761",
+            "https://uashidie.itch.io",
+            "https://medium.com/@inal.selim2888",
+            "https://www.instagram.com/selim.68210/",
+            "https://www.facebook.com/selim.inal.7311/",
+            "https://www.youtube.com/@uashidieder1720",
+            "https://www.gutefrage.net/nutzer/Selim7676"
+          ]
         },
         {
           "@type": "Book",
           "name": "Allgemeines Beziehungsgesetzbuch: Ein Gesetzbuch für zwischenmenschliche Verbindungen",
+          "alternateName": "General Relationship Code: A Law Book for Interpersonal Connections",
           "author": {
             "@id": "#selim-inal"
           },
@@ -68,7 +80,7 @@
 </head>
 <body>
   <!-- Barrierefreiheit: Skip-to-Content -->
-  <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+  <a href="#main-content" class="skip-link" id="skip-link">Zum Hauptinhalt springen</a>
 
   <!-- Dezente Scroll-Fortschrittslinie -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -84,7 +96,7 @@
   <!-- Navigation -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Selim Inal – Zurück nach oben">
+      <a href="#top" class="brand" aria-label="Selim Inal Startseite">
         <span class="brand-mark" aria-hidden="true">SI</span>
         <span class="brand-name">Selim Inal</span>
       </a>
@@ -103,16 +115,17 @@
       <nav class="primary-nav" id="primary-nav" aria-label="Hauptnavigation">
         <a href="#ueber-mich" class="nav-link" data-section="ueber-mich">
           <span class="nav-index" aria-hidden="true">01</span>
-          <span>Über mich</span>
+          <span class="nav-label">Über mich</span>
         </a>
         <a href="#projekte" class="nav-link" data-section="projekte">
           <span class="nav-index" aria-hidden="true">02</span>
-          <span>Projekte</span>
+          <span class="nav-label">Projekte</span>
         </a>
         <a href="#links" class="nav-link" data-section="links">
           <span class="nav-index" aria-hidden="true">03</span>
-          <span>Links</span>
+          <span class="nav-label">Links</span>
         </a>
+        <button id="lang-toggle" class="btn btn-ghost lang-toggle" type="button" aria-label="Sprache wechseln">EN</button>
       </nav>
     </div>
   </header>
@@ -124,18 +137,18 @@
         <div class="hero-main">
           <div class="hero-eyebrow">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Creator-Hub &amp; Portfolio</span>
+            <span id="hero-badge-text">Creator-Hub &amp; Portfolio</span>
           </div>
 
           <h1 id="hero-title" class="hero-title">Selim Inal</h1>
 
-          <p class="hero-slogan">
+          <p class="hero-slogan" id="hero-slogan">
             Ideen, Projekte &amp; alles, <span class="slogan-accent">was dazwischen entsteht.</span>
           </p>
 
           <div class="hero-actions">
-            <a href="#projekte" class="btn btn-primary">
-              <span>Zu den Projekten</span>
+            <a href="#projekte" class="btn btn-primary" id="hero-primary-btn">
+              <span>Projekte ansehen</span>
               <svg
                 width="17"
                 height="17"
@@ -151,15 +164,15 @@
                 <path d="m19 12-7 7-7-7" />
               </svg>
             </a>
-            <a href="#ueber-mich" class="btn btn-ghost">Über mich</a>
+            <a href="#ueber-mich" class="btn btn-ghost" id="hero-ghost-btn">Über mich</a>
           </div>
         </div>
 
-        <!-- Asymmetrischer Studio-Index (nutzt Desktop-Fläche sinnvoll & verlinkt direkt in Kategorien) -->
+        <!-- Asymmetrischer Studio-Index mit den echten Live-Projekten -->
         <aside class="hero-panel" aria-label="Schnellübersicht">
           <div class="hero-panel-header">
-            <span class="mono-label">AKTUELLER FOKUS</span>
-            <span class="mono-tag">OFFEN / MULTI-MEDIUM</span>
+            <span class="mono-label" id="hero-panel-label">AKTUELLE RELEASES</span>
+            <span class="mono-tag" id="hero-panel-tag">LIVE</span>
           </div>
 
           <a href="#projekte" class="hero-feature-link" data-jump-filter="buch">
@@ -167,8 +180,8 @@
               <span class="mini-book-symbol">§</span>
             </div>
             <div class="hero-feature-meta">
-              <span class="hero-feature-kicker">Veröffentlicht · 5,0 ★ auf Amazon</span>
-              <strong class="hero-feature-title">Allgemeines Beziehungsgesetzbuch</strong>
+              <span class="hero-feature-kicker" id="hero-feature-kicker">Veröffentlicht · 5,0 ★ auf Amazon</span>
+              <strong class="hero-feature-title" id="hero-feature-title">Allgemeines Beziehungsgesetzbuch</strong>
             </div>
             <span class="hero-feature-arrow" aria-hidden="true">↘</span>
           </a>
@@ -178,23 +191,18 @@
           <div class="hero-disciplines" aria-label="Direkt nach Kategorie filtern">
             <button type="button" class="discipline-row" data-jump-filter="buch">
               <span class="discipline-num">01</span>
-              <span class="discipline-name">Buch &amp; Texte</span>
-              <span class="discipline-state">Live</span>
+              <span class="discipline-name" id="disc-buch">Buch &amp; Texte</span>
+              <span class="discipline-state" id="disc-buch-state">Live</span>
             </button>
             <button type="button" class="discipline-row" data-jump-filter="spiele">
               <span class="discipline-num">02</span>
-              <span class="discipline-name">Spiele &amp; Prototypen</span>
-              <span class="discipline-state">In Arbeit</span>
-            </button>
-            <button type="button" class="discipline-row" data-jump-filter="musik">
-              <span class="discipline-num">03</span>
-              <span class="discipline-name">Musik &amp; Sound</span>
-              <span class="discipline-state">In Planung</span>
+              <span class="discipline-name" id="disc-spiele">Wikipedia RPG</span>
+              <span class="discipline-state" id="disc-spiele-state">Spielen</span>
             </button>
             <button type="button" class="discipline-row" data-jump-filter="sonstiges">
-              <span class="discipline-num">04</span>
-              <span class="discipline-name">Sonstiges &amp; Downloads</span>
-              <span class="discipline-state">Offen</span>
+              <span class="discipline-num">03</span>
+              <span class="discipline-name" id="disc-sonstiges">Sonstiges &amp; Web</span>
+              <span class="discipline-state" id="disc-sonstiges-state">Offen</span>
             </button>
           </div>
         </aside>
@@ -202,7 +210,7 @@
 
       <div class="container hero-scroll-cue" aria-hidden="true">
         <span class="scroll-line"></span>
-        <span class="mono-label">SCROLLEN</span>
+        <span class="mono-label" id="scroll-cue-label">SCROLLEN</span>
       </div>
     </section>
 
@@ -211,41 +219,53 @@
       <div class="container">
         <div class="about-grid reveal">
           <div class="about-side">
-            <span class="section-eyebrow">01 / Über mich</span>
+            <span class="section-eyebrow" id="about-eyebrow">01 / Über mich</span>
             <h2 id="about-heading" class="section-title">
-              Kein festes Genre.<br />
-              <span class="title-muted">Nur gute Ideen.</span>
+              <span id="about-heading-text">Schreiben, Bauen, Ausprobieren.</span>
+              <button
+                id="unlock-btn"
+                type="button"
+                class="unlock-btn"
+                aria-label="Privaten Bereich entsperren"
+                title="Privaten Bereich entsperren"
+              >🔒</button>
             </h2>
 
             <dl class="principles-list">
               <div class="principle-item">
-                <dt>Ansatz</dt>
-                <dd>Offen über Medien hinweg</dd>
+                <dt id="prin-1-label">Ansatz</dt>
+                <dd id="prin-1-val">Offen über Medien hinweg</dd>
               </div>
               <div class="principle-item">
-                <dt>Format</dt>
-                <dd>Bücher, Spiele, Musik &amp; Tools</dd>
+                <dt id="prin-2-label">Fokus</dt>
+                <dd id="prin-2-val">Bücher, Spiele &amp; Web</dd>
               </div>
               <div class="principle-item">
-                <dt>Ort</dt>
-                <dd>Zentrales Archiv &amp; Werkstatt</dd>
+                <dt id="prin-3-label">Ort</dt>
+                <dd id="prin-3-val">Zentrales Archiv &amp; Hub</dd>
               </div>
             </dl>
           </div>
 
           <div class="about-statement-card" data-spotlight>
             <span class="statement-accent-bar" aria-hidden="true"></span>
-            <p class="about-text">
-              Ich bin Selim Inal. Ich habe keine Lust, mich auf eine einzige Sache festzulegen – mich interessiert einfach alles, was sich aus Ideen erschaffen lässt. Hier sammle ich die Dinge, an denen ich gerade arbeite, was ich veröffentliche und was mir sonst noch durch den Kopf geht.
+            <p class="about-text" id="about-text">
+              Ich bin Selim. Ich schreibe Bücher, baue kleine Spiele und probiere gerne neue Ideen im Web aus. Was mir Spaß macht und am Ende funktioniert, landet hier auf dieser Seite.
             </p>
 
+            <div id="private-about" class="private-about" hidden>
+              <p class="about-text private-about-text">
+                <strong id="private-about-label">Privater Bereich:</strong>
+                <span id="private-about-body">Willkommen! Hier stehen persönliche Notizen, exklusive Einblicke und direkte Infos für ausgewählte Kontakte.</span>
+              </p>
+            </div>
+
             <div class="about-footer">
-              <span class="mono-label">BEREICHE ERKUNDEN</span>
+              <span class="mono-label" id="about-explore-label">BEREICHE ERKUNDEN</span>
               <div class="interest-chips" role="group" aria-label="Projekte nach Themenfeld filtern">
-                <button type="button" class="interest-chip" data-jump-filter="buch">Bücher</button>
-                <button type="button" class="interest-chip" data-jump-filter="spiele">Spiele</button>
-                <button type="button" class="interest-chip" data-jump-filter="musik">Musik</button>
-                <button type="button" class="interest-chip" data-jump-filter="sonstiges">Sonstiges</button>
+                <button type="button" class="interest-chip" data-jump-filter="buch" id="chip-buch">Bücher &amp; Texte</button>
+                <button type="button" class="interest-chip" data-jump-filter="spiele" id="chip-spiele">Spiele &amp; Interaktives</button>
+                <button type="button" class="interest-chip" data-jump-filter="sonstiges" id="chip-sonstiges">Experimente &amp; Tools</button>
               </div>
             </div>
           </div>
@@ -253,13 +273,13 @@
       </div>
     </section>
 
-    <!-- 3. PROJEKTE (MIT FILTER-TABS) -->
+    <!-- 3. PROJEKTE (MIT FILTER-TABS — Alle, Buch, Spiele, Sonstiges) -->
     <section class="section projects-section" id="projekte" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header projects-header reveal">
           <div>
-            <span class="section-eyebrow">02 / Projekte</span>
-            <h2 id="projects-heading" class="section-title">Werke, Entwürfe &amp; Releases</h2>
+            <span class="section-eyebrow" id="projects-eyebrow">02 / Projekte</span>
+            <h2 id="projects-heading" class="section-title">Auswahl &amp; Veröffentlichungen</h2>
           </div>
 
           <!-- WAI-ARIA konforme Filter-Tabs mit Live-Zählern -->
@@ -276,8 +296,8 @@
                 tabindex="0"
                 data-filter="alle"
               >
-                <span>Alle</span>
-                <span class="tab-count" data-count-for="alle">5</span>
+                <span class="tab-label">Alle</span>
+                <span class="tab-count" data-count-for="alle">2</span>
               </button>
               <button
                 class="filter-tab"
@@ -289,8 +309,8 @@
                 tabindex="-1"
                 data-filter="buch"
               >
-                <span>Buch</span>
-                <span class="tab-count" data-count-for="buch">2</span>
+                <span class="tab-label">Buch</span>
+                <span class="tab-count" data-count-for="buch">1</span>
               </button>
               <button
                 class="filter-tab"
@@ -302,21 +322,8 @@
                 tabindex="-1"
                 data-filter="spiele"
               >
-                <span>Spiele</span>
+                <span class="tab-label">Spiele</span>
                 <span class="tab-count" data-count-for="spiele">1</span>
-              </button>
-              <button
-                class="filter-tab"
-                id="tab-musik"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="projects-panel"
-                tabindex="-1"
-                data-filter="musik"
-              >
-                <span>Musik</span>
-                <span class="tab-count" data-count-for="musik">1</span>
               </button>
               <button
                 class="filter-tab"
@@ -328,8 +335,8 @@
                 tabindex="-1"
                 data-filter="sonstiges"
               >
-                <span>Sonstiges</span>
-                <span class="tab-count" data-count-for="sonstiges">1</span>
+                <span class="tab-label">Sonstiges</span>
+                <span class="tab-count" data-count-for="sonstiges">0</span>
               </button>
             </div>
           </div>
@@ -361,9 +368,9 @@
                     <div class="book-frame">
                       <span class="book-paragraph-mark">§</span>
                       <div class="book-cover-copy">
-                        <span class="book-cover-title">Allgemeines<br />Beziehungs-<br />gesetzbuch</span>
+                        <span class="book-cover-title" id="book-cover-title">Allgemeines<br />Beziehungs-<br />gesetzbuch</span>
                         <span class="book-cover-rule"></span>
-                        <span class="book-cover-subtitle">Ein Gesetzbuch für zwischenmenschliche Verbindungen</span>
+                        <span class="book-cover-subtitle" id="book-cover-subtitle">Ein Gesetzbuch für zwischenmenschliche Verbindungen</span>
                       </div>
                       <span class="book-cover-author">SELIM INAL</span>
                     </div>
@@ -376,40 +383,41 @@
 
             <div class="project-content">
               <div class="project-meta">
-                <span class="category-badge">Buch</span>
-                <span class="rating-badge" aria-label="Bewertung: 5,0 von 5 Sternen auf Amazon">
+                <span class="category-badge" id="book-cat-badge">Buch</span>
+                <span class="rating-badge" id="book-rating-badge" aria-label="Bewertung: 5,0 von 5 Sternen auf Amazon">
                   <span>5,0 <span class="rating-star" aria-hidden="true">★</span> auf Amazon</span>
                 </span>
-                <span class="featured-pill">Hervorgehoben</span>
+                <span class="featured-pill" id="book-featured-pill">Hervorgehoben</span>
               </div>
 
-              <h3 class="project-title">
+              <h3 class="project-title" id="book-title">
                 Allgemeines Beziehungsgesetzbuch: Ein Gesetzbuch für zwischenmenschliche Verbindungen
               </h3>
 
-              <p class="project-author">von Selim Inal</p>
+              <p class="project-author" id="book-author">von Selim Inal</p>
 
-              <p class="project-description">
-                Zwischenmenschliche Verbindungen einmal anders gedacht: Ein schlichtes, pointiertes Gesetzbuch über Nähe, unausgesprochene Regeln und all die kleinen Paragrafen des Miteinanders.
+              <p class="project-description" id="book-description">
+                Zwischenmenschliche Beziehungen mit einem Augenzwinkern und klaren Paragrafen betrachtet – ein modernes Gesetzbuch über Nähe, Erwartungen und all das, was zwischen Menschen passiert.
               </p>
 
               <dl class="book-specs">
                 <div>
-                  <dt>Format</dt>
-                  <dd>Buch / Veröffentlichung</dd>
+                  <dt id="spec-1-label">Format</dt>
+                  <dd id="spec-1-val">Buch / Veröffentlichung</dd>
                 </div>
                 <div>
-                  <dt>Bewertung</dt>
-                  <dd>5,0 von 5 Sternen</dd>
+                  <dt id="spec-2-label">Bewertung</dt>
+                  <dd id="spec-2-val">5,0 von 5 Sternen</dd>
                 </div>
                 <div>
-                  <dt>Erhältlich bei</dt>
-                  <dd>Amazon</dd>
+                  <dt id="spec-3-label">Erhältlich bei</dt>
+                  <dd id="spec-3-val">Amazon</dd>
                 </div>
               </dl>
 
               <div class="project-actions">
                 <a
+                  id="book-cta"
                   href="https://amzn.eu/d/0gf4ubMh"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -435,11 +443,16 @@
             </div>
           </article>
 
-          <!-- KARTE 2: SPIELE (Stilvoller Coming-Soon-Slot, leicht austauschbar) -->
-          <article class="project-card project-card--slot reveal" data-category="spiele" data-spotlight>
-            <div class="slot-visual slot-visual--games" aria-hidden="true">
+          <!-- KARTE 2: SPIELE — WIKIPEDIA RPG (LIVE) -->
+          <article
+            class="project-card project-card--game reveal"
+            id="wikipedia-rpg"
+            data-category="spiele"
+            data-spotlight
+          >
+            <div class="game-visual" aria-hidden="true">
               <div class="slot-glyph">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="6" y1="12" x2="10" y2="12" />
                   <line x1="8" y1="10" x2="8" y2="14" />
                   <line x1="15" y1="13" x2="15.01" y2="13" />
@@ -447,110 +460,47 @@
                   <rect x="2" y="6" width="20" height="12" rx="4" />
                 </svg>
               </div>
-              <span class="slot-code">BUILD / 01</span>
+              <span class="slot-code">BROWSER RPG · LIVE</span>
             </div>
 
             <div class="slot-body">
               <div class="project-meta">
-                <span class="category-badge">Spiele</span>
-                <span class="status-badge status-badge--active">In Arbeit</span>
+                <span class="category-badge" id="game-cat-badge">Spiele</span>
+                <span class="status-badge status-badge--live">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>Live</span>
+                </span>
               </div>
 
-              <h3 class="project-title">Interaktive Spiele &amp; Prototypen</h3>
-              <p class="project-description">
-                Raum für eigene Spielideen, spielbare Demos und direkte Downloads. Sobald der nächste Build bereit ist, landet er genau hier.
+              <h3 class="project-title" id="game-title">Wikipedia RPG</h3>
+              <p class="project-description" id="game-description">
+                Ein interaktives Browser-Rollenspiel rund um Wikipedia-Artikel – erkunde Themen, meistere Verknüpfungen und entdecke Wissen spielerisch neu.
               </p>
 
-              <div class="card-footer">
-                <span class="footer-note">Download &amp; Infos folgen</span>
-                <span class="footer-index" aria-hidden="true">02</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- KARTE 3: MUSIK -->
-          <article class="project-card project-card--slot reveal" data-category="musik" data-spotlight>
-            <div class="slot-visual slot-visual--music" aria-hidden="true">
-              <div class="waveform">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <span class="slot-code">AUDIO / 01</span>
-            </div>
-
-            <div class="slot-body">
-              <div class="project-meta">
-                <span class="category-badge">Musik</span>
-                <span class="status-badge">Demnächst</span>
-              </div>
-
-              <h3 class="project-title">Tracks, Soundtracks &amp; Skizzen</h3>
-              <p class="project-description">
-                Eigene Musikstücke, instrumentale Experimente und Sounddesign-Ideen – gebündelt mit direkten Hörproben und Streaming-Links.
-              </p>
-
-              <div class="card-footer">
-                <span class="footer-note">Hörproben in Vorbereitung</span>
-                <span class="footer-index" aria-hidden="true">03</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- KARTE 4: SONSTIGES / DOWNLOADS -->
-          <article class="project-card project-card--slot reveal" data-category="sonstiges" data-spotlight>
-            <div class="slot-visual slot-visual--misc" aria-hidden="true">
-              <div class="slot-glyph">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-              </div>
-              <span class="slot-code">LAB / DOWNLOADS</span>
-            </div>
-
-            <div class="slot-body">
-              <div class="project-meta">
-                <span class="category-badge">Sonstiges</span>
-                <span class="status-badge">Offener Bereich</span>
-              </div>
-
-              <h3 class="project-title">Tools, Downloads &amp; Experimente</h3>
-              <p class="project-description">
-                Alles, was in keine Schublade passt: kleine digitale Werkzeuge, PDFs, Vorlagen und spontane Nebenprojekte zum Ausprobieren.
-              </p>
-
-              <div class="card-footer">
-                <span class="footer-note">Erste Releases folgen</span>
-                <span class="footer-index" aria-hidden="true">04</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- KARTE 5: WEITERE VERÖFFENTLICHUNGEN (BUCH) -->
-          <article class="project-card project-card--slot reveal" data-category="buch" data-spotlight>
-            <div class="slot-visual slot-visual--book" aria-hidden="true">
-              <div class="slot-glyph">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                </svg>
-              </div>
-              <span class="slot-code">TEXT / 02</span>
-            </div>
-
-            <div class="slot-body">
-              <div class="project-meta">
-                <span class="category-badge">Buch</span>
-                <span class="status-badge">Entwurf</span>
-              </div>
-
-              <h3 class="project-title">Weitere Texte &amp; Buchideen</h3>
-              <p class="project-description">
-                Platz für zukünftige Bücher, kurze Essays, Notizen und neue Veröffentlichungen rund um Gedanken, die länger bleiben.
-              </p>
-
-              <div class="card-footer">
-                <span class="footer-note">Nächste Veröffentlichung offen</span>
-                <span class="footer-index" aria-hidden="true">05</span>
+              <div class="project-actions">
+                <a
+                  id="game-cta"
+                  href="https://wiki-rpg-seven.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  <span>Jetzt spielen</span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
               </div>
             </div>
           </article>
@@ -562,24 +512,24 @@
       </div>
     </section>
 
-    <!-- 4. SOCIAL MEDIA & LINKS -->
+    <!-- 4. SOCIAL MEDIA & LINKS (alle echten Links + Social-Accordion + Kontaktformular) -->
     <section class="section links-section" id="links" aria-labelledby="links-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">03 / Social Media &amp; Links</span>
-          <h2 id="links-heading" class="section-title">Plattformen &amp; Kanäle</h2>
-          <p class="section-subtitle">
-            Alle wichtigen Orte an einer Stelle – für neue Veröffentlichungen, Einblicke in laufende Projekte und direkten Kontakt.
+          <span class="section-eyebrow" id="links-eyebrow">03 / Social Media &amp; Links</span>
+          <h2 id="links-heading" class="section-title">Vernetzen &amp; Folgen</h2>
+          <p class="section-subtitle" id="links-subtitle">
+            Alle Plattformen und Kanäle auf einen Blick – hier teile ich Updates, Gedanken und neue Releases.
           </p>
         </div>
 
-        <!-- Hinweis: Ersetze href="#links" bei Musik & Audio durch deine Profil-URL und entferne data-placeholder="true" -->
         <div class="social-grid reveal">
           <a
             href="https://amzn.eu/d/0gf4ubMh"
             target="_blank"
             rel="noopener noreferrer"
             class="social-button social-button--primary"
+            id="social-amazon-link"
             data-spotlight
           >
             <span class="social-icon" aria-hidden="true">
@@ -589,49 +539,7 @@
             </span>
             <span class="social-text">
               <span class="social-name">Amazon</span>
-              <span class="social-handle">Allgemeines Beziehungsgesetzbuch · 5,0 ★</span>
-            </span>
-            <span class="social-pill">Aktiv</span>
-            <span class="social-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a
-            href="https://www.instagram.com/selim.68210/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-button"
-            data-spotlight
-          >
-            <span class="social-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-            </span>
-            <span class="social-text">
-              <span class="social-name">Instagram</span>
-              <span class="social-handle">@selim.68210</span>
-            </span>
-            <span class="social-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <a
-            href="https://www.youtube.com/@uashidieder1720"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-button"
-            data-spotlight
-          >
-            <span class="social-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
-                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
-              </svg>
-            </span>
-            <span class="social-text">
-              <span class="social-name">YouTube</span>
-              <span class="social-handle">@uashidieder1720</span>
+              <span class="social-handle" id="handle-amazon">Buch &amp; Veröffentlichungen</span>
             </span>
             <span class="social-arrow" aria-hidden="true">↗</span>
           </a>
@@ -641,6 +549,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="social-button"
+            aria-label="GitHub"
             data-spotlight
           >
             <span class="social-icon" aria-hidden="true">
@@ -657,23 +566,66 @@
           </a>
 
           <a
-            href="#links"
+            href="https://uashidie.itch.io"
+            target="_blank"
+            rel="noopener noreferrer"
             class="social-button"
-            data-placeholder="true"
-            data-platform="Musik & Audio"
+            aria-label="itch.io"
             data-spotlight
           >
             <span class="social-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M8 14.5c2.5-1 5.5-1 8 .5" />
-                <path d="M7 11.5c3.5-1.2 7-1 10 .8" />
-                <path d="M6.5 8.5c4-1.3 8.5-1 12 1" />
+                <line x1="6" y1="12" x2="10" y2="12" />
+                <line x1="8" y1="10" x2="8" y2="14" />
+                <line x1="15" y1="13" x2="15.01" y2="13" />
+                <line x1="18" y1="11" x2="18.01" y2="11" />
+                <rect x="2" y="6" width="20" height="12" rx="4" />
               </svg>
             </span>
             <span class="social-text">
-              <span class="social-name">Musik &amp; Audio</span>
-              <span class="social-handle">Spotify / SoundCloud</span>
+              <span class="social-name">itch.io</span>
+              <span class="social-handle">uashidie.itch.io</span>
+            </span>
+            <span class="social-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href="https://medium.com/@inal.selim2888"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-button"
+            aria-label="Medium"
+            data-spotlight
+          >
+            <span class="social-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+            </span>
+            <span class="social-text">
+              <span class="social-name">Medium</span>
+              <span class="social-handle" id="handle-medium">Texte &amp; Artikel</span>
+            </span>
+            <span class="social-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href="https://paypal.me/Selim8261"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-button"
+            aria-label="PayPal"
+            data-spotlight
+          >
+            <span class="social-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+            </span>
+            <span class="social-text">
+              <span class="social-name">PayPal</span>
+              <span class="social-handle" id="handle-paypal">Unterstützen</span>
             </span>
             <span class="social-arrow" aria-hidden="true">↗</span>
           </a>
@@ -681,6 +633,7 @@
           <a
             href="mailto:inal.selim2888@gmail.com"
             class="social-button"
+            aria-label="E-Mail senden"
             data-spotlight
           >
             <span class="social-icon" aria-hidden="true">
@@ -690,12 +643,141 @@
               </svg>
             </span>
             <span class="social-text">
-              <span class="social-name">Kontakt / E-Mail</span>
-              <span class="social-handle">inal.selim2888@gmail.com</span>
+              <span class="social-name" id="name-email">E-Mail</span>
+              <span class="social-handle" id="handle-email">Direktkontakt</span>
             </span>
             <span class="social-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
+
+        <!-- Aufklappbares Social-Media-Accordion (Instagram, Facebook, YouTube, gutefrage) -->
+        <details class="social-accordion reveal" id="social-accordion">
+          <summary class="social-accordion-summary">
+            <span class="social-accordion-label" id="social-accordion-label">Social Media</span>
+            <span class="social-accordion-meta">
+              <span class="social-accordion-count">4</span>
+              <span class="social-accordion-chevron" aria-hidden="true">▾</span>
+            </span>
+          </summary>
+
+          <div class="social-grid social-accordion-grid">
+            <a
+              href="https://www.instagram.com/selim.68210/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-button"
+              aria-label="Instagram"
+              data-spotlight
+            >
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </span>
+              <span class="social-text">
+                <span class="social-name">Instagram</span>
+                <span class="social-handle">@selim.68210</span>
+              </span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="https://www.facebook.com/selim.inal.7311/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-button"
+              aria-label="Facebook"
+              data-spotlight
+            >
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </span>
+              <span class="social-text">
+                <span class="social-name">Facebook</span>
+                <span class="social-handle">selim.inal.7311</span>
+              </span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="https://www.youtube.com/@uashidieder1720"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-button"
+              aria-label="YouTube"
+              data-spotlight
+            >
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                </svg>
+              </span>
+              <span class="social-text">
+                <span class="social-name">YouTube</span>
+                <span class="social-handle">@uashidieder1720</span>
+              </span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="https://www.gutefrage.net/nutzer/Selim7676"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-button"
+              aria-label="gutefrage"
+              data-spotlight
+            >
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </span>
+              <span class="social-text">
+                <span class="social-name">gutefrage</span>
+                <span class="social-handle">Selim7676</span>
+              </span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </details>
+
+        <!-- Kontaktformular -->
+        <form id="contact-form" class="contact-card reveal" aria-labelledby="contact-form-title" data-spotlight>
+          <div class="contact-header">
+            <span class="section-eyebrow" id="contact-eyebrow">Kontakt</span>
+            <h3 id="contact-form-title" class="project-title contact-title">Direkt eine Nachricht senden</h3>
+          </div>
+
+          <div class="contact-row">
+            <label class="field">
+              <span id="label-name">Name</span>
+              <input id="contact-name" type="text" required placeholder="Dein Name" autocomplete="name" />
+            </label>
+            <label class="field">
+              <span id="label-email">E-Mail</span>
+              <input id="contact-email" type="email" required placeholder="deine@email.de" autocomplete="email" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span id="label-message">Nachricht</span>
+            <textarea id="contact-message" rows="4" required placeholder="Worum geht es?"></textarea>
+          </label>
+
+          <div class="contact-actions">
+            <button id="contact-submit" type="submit" class="btn btn-primary">Nachricht senden</button>
+            <p class="contact-note" id="contact-note">
+              Hinweis: Beim Absenden öffnet sich dein E-Mail-Programm; es werden keine Formulardaten auf einem Server gespeichert (<a href="datenschutz.html">Datenschutz</a>).
+            </p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -704,23 +786,20 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <span class="brand-mark brand-mark--sm" aria-hidden="true">SI</span>
-        <p>© <span id="current-year"></span> Selim Inal — Ideen, Projekte &amp; alles dazwischen.</p>
+        <p id="footer-copy">© <span id="current-year"></span> Selim Inal. Ideen, Projekte &amp; alles dazwischen.</p>
       </div>
       <div class="footer-right">
         <nav class="footer-legal" aria-label="Rechtliches">
-          <a href="impressum.html" class="footer-link">Impressum</a>
-          <a href="datenschutz.html" class="footer-link">Datenschutz</a>
+          <a href="impressum.html" class="footer-link" id="link-impressum">Impressum</a>
+          <a href="datenschutz.html" class="footer-link" id="link-datenschutz">Datenschutz</a>
         </nav>
-        <a href="#top" class="back-to-top">
+        <a href="#top" class="back-to-top" id="back-to-top">
           <span>Nach oben</span>
           <span aria-hidden="true">↑</span>
         </a>
       </div>
     </div>
   </footer>
-
-  <!-- Nicht-blockierender Toast für noch nicht verknüpfte Social-Platzhalter -->
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
 </body>

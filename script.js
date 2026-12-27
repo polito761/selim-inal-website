@@ -10,10 +10,13 @@
   /* --------------------------------------------------------------------------
      1. Aktuelles Jahr im Footer
      -------------------------------------------------------------------------- */
-  const yearEl = document.getElementById("current-year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  const setYear = () => {
+    const yearEl = document.getElementById("current-year");
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+  };
+  setYear();
 
   /* --------------------------------------------------------------------------
      2. Scroll-Progress & Header-Zustand (rAF-gedrosselt)
@@ -99,6 +102,7 @@
      -------------------------------------------------------------------------- */
   const filterTabs = Array.from(document.querySelectorAll(".filter-tab"));
   const filterIndicator = document.getElementById("filter-indicator");
+  const filterBar = document.querySelector(".filter-bar");
   const projectsPanel = document.getElementById("projects-panel");
   const projectCards = Array.from(document.querySelectorAll(".project-card"));
   const emptyState = document.getElementById("empty-state");
@@ -117,8 +121,6 @@
     });
   };
 
-  const filterBar = document.querySelector(".filter-bar");
-
   const positionIndicator = (activeTab, ensureVisible = false) => {
     if (!filterIndicator || !activeTab) return;
     filterIndicator.style.width = `${activeTab.offsetWidth}px`;
@@ -133,6 +135,11 @@
         behavior: prefersReducedMotion.matches ? "auto" : "smooth",
       });
     }
+  };
+
+  const repositionActive = () => {
+    const current = filterTabs.find((tab) => tab.classList.contains("is-active"));
+    positionIndicator(current);
   };
 
   const activateFilter = (category, { animate = true, announce = false, updateUrl = false } = {}) => {
@@ -154,7 +161,6 @@
     }
 
     let visibleCount = 0;
-    let visibleSlotCount = 0;
 
     projectCards.forEach((card) => {
       const cardCategory = card.dataset.category || "";
@@ -165,10 +171,6 @@
 
       if (matches) {
         visibleCount += 1;
-        if (card.classList.contains("project-card--slot")) {
-          visibleSlotCount += 1;
-        }
-        // Reveal sicherstellen, auch wenn Karte erst nach Filterung sichtbar wird
         card.classList.add("is-visible");
 
         if (animate && !prefersReducedMotion.matches) {
@@ -179,10 +181,6 @@
       }
     });
 
-    if (projectsPanel) {
-      projectsPanel.dataset.singleSlot = visibleSlotCount === 1 ? "true" : "false";
-    }
-
     if (emptyState) {
       emptyState.hidden = visibleCount > 0;
     }
@@ -190,9 +188,18 @@
     positionIndicator(targetTab, announce);
 
     if (announce && filterStatus) {
-      const label = targetTab.querySelector("span")?.textContent || activeCategory;
-      const noun = visibleCount === 1 ? "Projekt" : "Projekte";
-      filterStatus.textContent = `Kategorie ${label} ausgewählt: ${visibleCount} ${noun} angezeigt.`;
+      const label = targetTab.querySelector(".tab-label")?.textContent || activeCategory;
+      const isEn = root.lang === "en";
+      const noun = isEn
+        ? visibleCount === 1
+          ? "project"
+          : "projects"
+        : visibleCount === 1
+          ? "Projekt"
+          : "Projekte";
+      filterStatus.textContent = isEn
+        ? `Category ${label} selected: ${visibleCount} ${noun} shown.`
+        : `Kategorie ${label} ausgewählt: ${visibleCount} ${noun} angezeigt.`;
     }
 
     if (updateUrl && window.history && typeof window.history.replaceState === "function") {
@@ -205,7 +212,7 @@
         }
         window.history.replaceState(null, "", url.toString());
       } catch {
-        // file:// oder eingeschränkte Origins sicher ignorieren
+        // file:// sicher ignorieren
       }
     }
   };
@@ -247,7 +254,6 @@
       });
     });
 
-    // Optionaler Start-Filter aus URL (?kategorie=buch)
     let initialCategory = "alle";
     try {
       const param = new URLSearchParams(window.location.search).get("kategorie");
@@ -259,11 +265,6 @@
     }
 
     activateFilter(initialCategory, { animate: false, announce: false, updateUrl: false });
-
-    const repositionActive = () => {
-      const current = filterTabs.find((tab) => tab.classList.contains("is-active"));
-      positionIndicator(current);
-    };
 
     window.addEventListener("resize", repositionActive);
     if (document.fonts && document.fonts.ready) {
@@ -285,9 +286,7 @@
 
       const href = trigger.getAttribute("href");
       const targetEl =
-        href && href.startsWith("#")
-          ? document.querySelector(href)
-          : projectsSection;
+        href && href.startsWith("#") ? document.querySelector(href) : projectsSection;
 
       if (targetEl) {
         event.preventDefault();
@@ -420,35 +419,365 @@
   }
 
   /* --------------------------------------------------------------------------
-     8. Toast für noch nicht verknüpfte Social-Platzhalter (kein toter # Sprung!)
+     8. Sprachumschalter (DE / EN)
      -------------------------------------------------------------------------- */
-  const toastEl = document.getElementById("toast");
-  let toastTimer = 0;
+  const toggleBtn = document.getElementById("lang-toggle");
+  if (toggleBtn) {
+    const translations = {
+      en: {
+        skip: "Skip to main content",
+        nav: ["About", "Projects", "Links"],
+        heroBadge: "Creator Hub & Portfolio",
+        heroSloganHtml: 'Ideas, projects &amp; everything <span class="slogan-accent">created in between.</span>',
+        heroPrimary: "View Projects",
+        heroGhost: "About Me",
+        heroPanelLabel: "CURRENT RELEASES",
+        heroFeatureKicker: "Published · 5.0 ★ on Amazon",
+        heroFeatureTitle: "General Relationship Code",
+        discBuch: "Book & Writing",
+        discBuchState: "Live",
+        discSpiele: "Wikipedia RPG",
+        discSpieleState: "Play",
+        discSonstiges: "Other & Web",
+        discSonstigesState: "Open",
+        scrollCue: "SCROLL",
+        aboutEyebrow: "01 / About Me",
+        aboutHeading: "Writing, Building, Experimenting.",
+        prin1Label: "Approach",
+        prin1Val: "Open across mediums",
+        prin2Label: "Focus",
+        prin2Val: "Books, games & web",
+        prin3Label: "Place",
+        prin3Val: "Central archive & hub",
+        aboutText:
+          "I'm Selim. I write books, build small games, and enjoy trying out new ideas on the web. Whatever I enjoy making—and whatever turns out well—ends up here.",
+        privateLabel: "Private Area:",
+        privateBody:
+          "Welcome! Here you'll find personal notes, exclusive insights, and direct info for selected contacts.",
+        exploreLabel: "EXPLORE AREAS",
+        chips: ["Books & Writing", "Games & Interactive", "Experiments & Tools"],
+        projectsEyebrow: "02 / Projects",
+        projectsHeading: "Selection & Releases",
+        tabs: ["All", "Book", "Games", "Other"],
+        bookCoverTitle: "General<br />Relationship<br />Code",
+        bookCoverSubtitle: "A Law Book for Interpersonal Connections",
+        bookCat: "Book",
+        bookRating: '5.0 <span class="rating-star" aria-hidden="true">★</span> on Amazon',
+        bookFeatured: "Featured",
+        bookTitle: "General Relationship Code: A Law Book for Interpersonal Connections",
+        bookAuthor: "by Selim Inal",
+        bookDesc:
+          "A lighthearted yet structured look at human relationships through clear paragraphs—a modern law book about closeness, expectations, and everything in between.",
+        spec1Label: "Format",
+        spec1Val: "Book / Publication",
+        spec2Label: "Rating",
+        spec2Val: "5.0 out of 5 stars",
+        spec3Label: "Available on",
+        spec3Val: "Amazon",
+        bookBtn: "View on Amazon",
+        bookHref: "https://www.amazon.de/General-Relationship-Code-Selim-Inal/dp/B0HKV5KPW6",
+        gameCat: "Games",
+        gameTitle: "Wikipedia RPG",
+        gameDesc:
+          "An interactive browser RPG built around Wikipedia articles—explore topics, master connections, and rediscover knowledge playfully.",
+        gameBtn: "Play Now",
+        emptyState: "No projects have been added to this category yet.",
+        linksEyebrow: "03 / Social Media & Links",
+        linksHeading: "Connect & Follow",
+        linksSubtitle: "All platforms and channels at a glance — updates, thoughts, and new releases.",
+        handleAmazon: "Books & Publications",
+        handleMedium: "Writing & Articles",
+        handlePaypal: "Support",
+        nameEmail: "Email",
+        handleEmail: "Direct contact",
+        socialToggle: "Social Media",
+        contactEyebrow: "Contact",
+        contactTitle: "Send a direct message",
+        labelName: "Name",
+        placeholderName: "Your name",
+        labelEmail: "Email",
+        placeholderEmail: "your@email.com",
+        labelMessage: "Message",
+        placeholderMessage: "What's it about?",
+        contactSubmit: "Send message",
+        contactNoteHtml:
+          'Note: Submitting opens your email client; no form data is stored on a server (<a href="datenschutz.html">Privacy Policy</a>).',
+        impressum: "Imprint",
+        datenschutz: "Privacy",
+        backToTop: "Back to top",
+        footerText: "Ideas, projects &amp; everything in between."
+      },
+      de: {
+        skip: "Zum Hauptinhalt springen",
+        nav: ["Über mich", "Projekte", "Links"],
+        heroBadge: "Creator-Hub & Portfolio",
+        heroSloganHtml: 'Ideen, Projekte &amp; alles, <span class="slogan-accent">was dazwischen entsteht.</span>',
+        heroPrimary: "Projekte ansehen",
+        heroGhost: "Über mich",
+        heroPanelLabel: "AKTUELLE RELEASES",
+        heroFeatureKicker: "Veröffentlicht · 5,0 ★ auf Amazon",
+        heroFeatureTitle: "Allgemeines Beziehungsgesetzbuch",
+        discBuch: "Buch & Texte",
+        discBuchState: "Live",
+        discSpiele: "Wikipedia RPG",
+        discSpieleState: "Spielen",
+        discSonstiges: "Sonstiges & Web",
+        discSonstigesState: "Offen",
+        scrollCue: "SCROLLEN",
+        aboutEyebrow: "01 / Über mich",
+        aboutHeading: "Schreiben, Bauen, Ausprobieren.",
+        prin1Label: "Ansatz",
+        prin1Val: "Offen über Medien hinweg",
+        prin2Label: "Fokus",
+        prin2Val: "Bücher, Spiele & Web",
+        prin3Label: "Ort",
+        prin3Val: "Zentrales Archiv & Hub",
+        aboutText:
+          "Ich bin Selim. Ich schreibe Bücher, baue kleine Spiele und probiere gerne neue Ideen im Web aus. Was mir Spaß macht und am Ende funktioniert, landet hier auf dieser Seite.",
+        privateLabel: "Privater Bereich:",
+        privateBody:
+          "Willkommen! Hier stehen persönliche Notizen, exklusive Einblicke und direkte Infos für ausgewählte Kontakte.",
+        exploreLabel: "BEREICHE ERKUNDEN",
+        chips: ["Bücher & Texte", "Spiele & Interaktives", "Experimente & Tools"],
+        projectsEyebrow: "02 / Projekte",
+        projectsHeading: "Auswahl & Veröffentlichungen",
+        tabs: ["Alle", "Buch", "Spiele", "Sonstiges"],
+        bookCoverTitle: "Allgemeines<br />Beziehungs-<br />gesetzbuch",
+        bookCoverSubtitle: "Ein Gesetzbuch für zwischenmenschliche Verbindungen",
+        bookCat: "Buch",
+        bookRating: '5,0 <span class="rating-star" aria-hidden="true">★</span> auf Amazon',
+        bookFeatured: "Hervorgehoben",
+        bookTitle: "Allgemeines Beziehungsgesetzbuch: Ein Gesetzbuch für zwischenmenschliche Verbindungen",
+        bookAuthor: "von Selim Inal",
+        bookDesc:
+          "Zwischenmenschliche Beziehungen mit einem Augenzwinkern und klaren Paragrafen betrachtet – ein modernes Gesetzbuch über Nähe, Erwartungen und all das, was zwischen Menschen passiert.",
+        spec1Label: "Format",
+        spec1Val: "Buch / Veröffentlichung",
+        spec2Label: "Bewertung",
+        spec2Val: "5,0 von 5 Sternen",
+        spec3Label: "Erhältlich bei",
+        spec3Val: "Amazon",
+        bookBtn: "Auf Amazon ansehen",
+        bookHref: "https://amzn.eu/d/0gf4ubMh",
+        gameCat: "Spiele",
+        gameTitle: "Wikipedia RPG",
+        gameDesc:
+          "Ein interaktives Browser-Rollenspiel rund um Wikipedia-Artikel – erkunde Themen, meistere Verknüpfungen und entdecke Wissen spielerisch neu.",
+        gameBtn: "Jetzt spielen",
+        emptyState: "In dieser Kategorie sind aktuell noch keine Projekte eingetragen.",
+        linksEyebrow: "03 / Social Media & Links",
+        linksHeading: "Vernetzen & Folgen",
+        linksSubtitle: "Alle Plattformen und Kanäle auf einen Blick – hier teile ich Updates, Gedanken und neue Releases.",
+        handleAmazon: "Buch & Veröffentlichungen",
+        handleMedium: "Texte & Artikel",
+        handlePaypal: "Unterstützen",
+        nameEmail: "E-Mail",
+        handleEmail: "Direktkontakt",
+        socialToggle: "Social Media",
+        contactEyebrow: "Kontakt",
+        contactTitle: "Direkt eine Nachricht senden",
+        labelName: "Name",
+        placeholderName: "Dein Name",
+        labelEmail: "E-Mail",
+        placeholderEmail: "deine@email.de",
+        labelMessage: "Nachricht",
+        placeholderMessage: "Worum geht es?",
+        contactSubmit: "Nachricht senden",
+        contactNoteHtml:
+          'Hinweis: Beim Absenden öffnet sich dein E-Mail-Programm; es werden keine Formulardaten auf einem Server gespeichert (<a href="datenschutz.html">Datenschutz</a>).',
+        impressum: "Impressum",
+        datenschutz: "Datenschutz",
+        backToTop: "Nach oben",
+        footerText: "Ideen, Projekte &amp; alles dazwischen."
+      }
+    };
 
-  const showToast = (message) => {
-    if (!toastEl) return;
-    window.clearTimeout(toastTimer);
-    toastEl.textContent = message;
-    toastEl.hidden = false;
-    window.requestAnimationFrame(() => {
-      toastEl.classList.add("is-visible");
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    const setHtml = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = val;
+    };
+
+    const applyLang = (lang) => {
+      const t = translations[lang] || translations.de;
+      root.lang = lang;
+      toggleBtn.textContent = lang === "de" ? "EN" : "DE";
+
+      setText("skip-link", t.skip);
+      document.querySelectorAll("#primary-nav .nav-label").forEach((el, i) => {
+        if (t.nav[i]) el.textContent = t.nav[i];
+      });
+
+      setText("hero-badge-text", t.heroBadge);
+      setHtml("hero-slogan", t.heroSloganHtml);
+      const heroPrimarySpan = document.querySelector("#hero-primary-btn span");
+      if (heroPrimarySpan) heroPrimarySpan.textContent = t.heroPrimary;
+      setText("hero-ghost-btn", t.heroGhost);
+      setText("hero-panel-label", t.heroPanelLabel);
+      setText("hero-feature-kicker", t.heroFeatureKicker);
+      setText("hero-feature-title", t.heroFeatureTitle);
+      setText("disc-buch", t.discBuch);
+      setText("disc-buch-state", t.discBuchState);
+      setText("disc-spiele", t.discSpiele);
+      setText("disc-spiele-state", t.discSpieleState);
+      setText("disc-sonstiges", t.discSonstiges);
+      setText("disc-sonstiges-state", t.discSonstigesState);
+      setText("scroll-cue-label", t.scrollCue);
+
+      setText("about-eyebrow", t.aboutEyebrow);
+      setText("about-heading-text", t.aboutHeading);
+      setText("prin-1-label", t.prin1Label);
+      setText("prin-1-val", t.prin1Val);
+      setText("prin-2-label", t.prin2Label);
+      setText("prin-2-val", t.prin2Val);
+      setText("prin-3-label", t.prin3Label);
+      setText("prin-3-val", t.prin3Val);
+      setText("about-text", t.aboutText);
+      setText("private-about-label", t.privateLabel);
+      setText("private-about-body", t.privateBody);
+      setText("about-explore-label", t.exploreLabel);
+      setText("chip-buch", t.chips[0]);
+      setText("chip-spiele", t.chips[1]);
+      setText("chip-sonstiges", t.chips[2]);
+
+      setText("projects-eyebrow", t.projectsEyebrow);
+      setText("projects-heading", t.projectsHeading);
+      document.querySelectorAll(".filter-tab .tab-label").forEach((el, i) => {
+        if (t.tabs[i]) el.textContent = t.tabs[i];
+      });
+
+      setHtml("book-cover-title", t.bookCoverTitle);
+      setText("book-cover-subtitle", t.bookCoverSubtitle);
+      setText("book-cat-badge", t.bookCat);
+      setHtml("book-rating-badge", `<span>${t.bookRating}</span>`);
+      setText("book-featured-pill", t.bookFeatured);
+      setText("book-title", t.bookTitle);
+      setText("book-author", t.bookAuthor);
+      setText("book-description", t.bookDesc);
+      setText("spec-1-label", t.spec1Label);
+      setText("spec-1-val", t.spec1Val);
+      setText("spec-2-label", t.spec2Label);
+      setText("spec-2-val", t.spec2Val);
+      setText("spec-3-label", t.spec3Label);
+      setText("spec-3-val", t.spec3Val);
+
+      const bookCta = document.getElementById("book-cta");
+      if (bookCta) {
+        bookCta.href = t.bookHref;
+        const span = bookCta.querySelector("span");
+        if (span) span.textContent = t.bookBtn;
+      }
+
+      const socialAmazon = document.getElementById("social-amazon-link");
+      if (socialAmazon) socialAmazon.href = t.bookHref;
+
+      setText("game-cat-badge", t.gameCat);
+      setText("game-title", t.gameTitle);
+      setText("game-description", t.gameDesc);
+      const gameCtaSpan = document.querySelector("#game-cta span");
+      if (gameCtaSpan) gameCtaSpan.textContent = t.gameBtn;
+      setText("empty-state", t.emptyState);
+
+      setText("links-eyebrow", t.linksEyebrow);
+      setText("links-heading", t.linksHeading);
+      setText("links-subtitle", t.linksSubtitle);
+      setText("handle-amazon", t.handleAmazon);
+      setText("handle-medium", t.handleMedium);
+      setText("handle-paypal", t.handlePaypal);
+      setText("name-email", t.nameEmail);
+      setText("handle-email", t.handleEmail);
+      setText("social-accordion-label", t.socialToggle);
+
+      setText("contact-eyebrow", t.contactEyebrow);
+      setText("contact-form-title", t.contactTitle);
+      setText("label-name", t.labelName);
+      setText("label-email", t.labelEmail);
+      setText("label-message", t.labelMessage);
+      const cName = document.getElementById("contact-name");
+      if (cName) cName.placeholder = t.placeholderName;
+      const cEmail = document.getElementById("contact-email");
+      if (cEmail) cEmail.placeholder = t.placeholderEmail;
+      const cMsg = document.getElementById("contact-message");
+      if (cMsg) cMsg.placeholder = t.placeholderMessage;
+      setText("contact-submit", t.contactSubmit);
+      setHtml("contact-note", t.contactNoteHtml);
+
+      setText("link-impressum", t.impressum);
+      setText("link-datenschutz", t.datenschutz);
+      const bttSpan = document.querySelector("#back-to-top span");
+      if (bttSpan) bttSpan.textContent = t.backToTop;
+
+      const footerCopy = document.getElementById("footer-copy");
+      if (footerCopy) {
+        footerCopy.innerHTML = `© <span id="current-year">${new Date().getFullYear()}</span> Selim Inal. ${t.footerText}`;
+      }
+
+      try {
+        localStorage.setItem("site_lang", lang);
+      } catch {
+        // ignore storage restrictions
+      }
+
+      repositionActive();
+    };
+
+    try {
+      const saved = localStorage.getItem("site_lang") || "de";
+      if (saved === "en") applyLang("en");
+    } catch {
+      // default DE
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const next = root.lang === "en" ? "de" : "en";
+      applyLang(next);
     });
+  }
 
-    toastTimer = window.setTimeout(() => {
-      toastEl.classList.remove("is-visible");
-      window.setTimeout(() => {
-        if (!toastEl.classList.contains("is-visible")) {
-          toastEl.hidden = true;
-        }
-      }, 240);
-    }, 3600);
-  };
+  /* --------------------------------------------------------------------------
+     9. Privater Bereich (8-stelliger Code)
+     -------------------------------------------------------------------------- */
+  const unlockBtn = document.getElementById("unlock-btn");
+  const privateBox = document.getElementById("private-about");
+  if (unlockBtn && privateBox) {
+    const ACCESS_CODE = "28082026";
 
-  document.querySelectorAll('[data-placeholder="true"]').forEach((link) => {
-    link.addEventListener("click", (event) => {
+    unlockBtn.addEventListener("click", () => {
+      if (!privateBox.hidden) {
+        privateBox.hidden = true;
+        unlockBtn.textContent = "🔒";
+        return;
+      }
+      const promptMsg =
+        root.lang === "en" ? "Please enter the 8-digit code:" : "Bitte 8-stelligen Code eingeben:";
+      const entered = window.prompt(promptMsg);
+      if (entered === null) return;
+      if (entered.trim() === ACCESS_CODE) {
+        privateBox.hidden = false;
+        unlockBtn.textContent = "🔓";
+      } else {
+        window.alert(root.lang === "en" ? "Wrong code." : "Falscher Code.");
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     10. Kontaktformular (öffnet E-Mail-Programm)
+     -------------------------------------------------------------------------- */
+  const contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      const platform = link.getAttribute("data-platform") || "Dieser Kanal";
-      showToast(`${platform} folgt in Kürze – Link kann jederzeit in index.html hinterlegt werden.`);
+      const name = document.getElementById("contact-name")?.value.trim() || "";
+      const email = document.getElementById("contact-email")?.value.trim() || "";
+      const msg = document.getElementById("contact-message")?.value.trim() || "";
+      const subject = encodeURIComponent(`Nachricht von ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nE-Mail: ${email}\n\n${msg}`);
+      window.location.href = `mailto:inal.selim2888@gmail.com?subject=${subject}&body=${body}`;
     });
-  });
+  }
 })();
