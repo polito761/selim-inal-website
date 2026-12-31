@@ -1,33 +1,33 @@
 /* ==========================================================================
    Selim Inal — Creator-Hub & Portfolio
-   Design System: Linear-inspired Dark Mode (DESIGN.md)
-   Near-black canvas (#010102) · Charcoal surfaces (#0f1011) · Hairline (#23252a)
-   Single restrained accent (#5e6ad2) · WCAG-geprüfte Kontraste
+   Design System: Anti-Slop Studio Verdigris Dark Mode (DESIGN.md)
+   Near-black canvas (#0c0e0e) · Charcoal surfaces (#161a1a) · Hairline (#283030)
+   Single restrained accent (#2d9e89) · WCAG-geprüfte Kontraste
    ========================================================================== */
 
 :root {
   /* Linear-inspired Farbpalette */
-  --bg-base: #010102;
-  --bg-surface: #0a0b0c;
-  --bg-card: #0f1011;
-  --bg-card-strong: #141516;
-  --bg-elevated: #18191a;
+  --bg-base: #0c0e0e;
+  --bg-surface: #121515;
+  --bg-card: #161a1a;
+  --bg-card-strong: #1c2121;
+  --bg-elevated: #222828;
 
-  --border-hairline: #23252a;
-  --border-medium: #34343a;
-  --border-accent: rgba(94, 106, 210, 0.58);
+  --border-hairline: #283030;
+  --border-medium: #394444;
+  --border-accent: rgba(45, 158, 137, 0.58);
 
-  /* WCAG AA/AAA Kontraste auf #010102 / #0f1011 */
+  /* WCAG AA/AAA Kontraste auf #0c0e0e / #161a1a */
   --text-primary: #f7f8f8;
   --text-secondary: #b8bfcb;
   --text-muted: #8a8f98;
 
-  /* Einziger gezielter Akzent (Linear Lavender-Blue) */
-  --blue-ice: #c2c8ff;
-  --blue-light: #939ef2;
-  --blue-core: #5e6ad2;
-  --blue-deep: #4e5bc0;
-  --blue-navy: #1f254f;
+  /* Einziger gezielter Akzent (Studio Verdigris (Mineral Teal)) */
+  --blue-ice: #a8e2d7;
+  --blue-light: #58c0ac;
+  --blue-core: #2d9e89;
+  --blue-deep: #237e6d;
+  --blue-navy: #15322d;
 
   /* Bewertung / Highlight */
   --gold: #fbbf24;
@@ -65,6 +65,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--bg-base);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -76,7 +77,7 @@ body {
 }
 
 ::selection {
-  background: rgba(94, 106, 210, 0.35);
+  background: rgba(45, 158, 137, 0.35);
   color: #ffffff;
 }
 
@@ -173,7 +174,7 @@ main:focus {
   transform: translateX(-50%);
   width: 720px;
   height: 460px;
-  background: radial-gradient(circle, rgba(94, 106, 210, 0.12), transparent 68%);
+  background: radial-gradient(circle, rgba(45, 158, 137, 0.12), transparent 68%);
 }
 
 .ambient-orb--secondary {
@@ -187,7 +188,7 @@ main:focus {
   transition: opacity 400ms ease;
   background: radial-gradient(
     460px circle at var(--pointer-x, 50%) var(--pointer-y, 20%),
-    rgba(94, 106, 210, 0.055),
+    rgba(45, 158, 137, 0.055),
     transparent 65%
   );
 }
@@ -385,7 +386,7 @@ main:focus {
   height: 6px;
   border-radius: 50%;
   background: var(--blue-core);
-  box-shadow: 0 0 8px rgba(94, 106, 210, 0.8);
+  box-shadow: none;
 }
 
 .hero-title {
@@ -453,8 +454,8 @@ main:focus {
 .mono-tag {
   padding: 0.18rem 0.52rem;
   border-radius: 5px;
-  background: rgba(94, 106, 210, 0.14);
-  border: 1px solid rgba(94, 106, 210, 0.34);
+  background: rgba(45, 158, 137, 0.14);
+  border: 1px solid rgba(45, 158, 137, 0.34);
   font-family: var(--font-mono);
   font-size: 0.67rem;
   letter-spacing: 0.06em;
@@ -490,7 +491,7 @@ main:focus {
   height: 50px;
   flex-shrink: 0;
   border-radius: 3px 5px 5px 3px;
-  background: linear-gradient(155deg, #4e5bc0 0%, #1d244d 100%);
+  background: linear-gradient(155deg, #237e6d 0%, #15322d 100%);
   border: 1px solid rgba(194, 200, 255, 0.28);
   box-shadow: -3px 5px 12px rgba(0, 0, 0, 0.55);
 }
@@ -717,7 +718,7 @@ main:focus {
   transition: opacity var(--t-base);
   background: radial-gradient(
     360px circle at var(--card-x, 50%) var(--card-y, 50%),
-    rgba(94, 106, 210, 0.08),
+    rgba(45, 158, 137, 0.08),
     transparent 65%
   );
 }
@@ -841,7 +842,7 @@ main:focus {
 }
 
 .interest-chip:hover {
-  background: rgba(94, 106, 210, 0.16);
+  background: rgba(45, 158, 137, 0.16);
   border-color: var(--border-accent);
   color: var(--text-primary);
   transform: translateY(-1px);
@@ -931,8 +932,8 @@ main:focus {
 
 /* Fallback-Highlight falls JS noch nicht bereit oder deaktiviert */
 html:not(.js-ready) .filter-tab.is-active {
-  background: rgba(59, 130, 246, 0.18);
-  border-color: rgba(96, 165, 250, 0.42);
+  background: rgba(45, 158, 137, 0.18);
+  border-color: rgba(88, 192, 172, 0.42);
 }
 
 .tab-count {
@@ -950,7 +951,7 @@ html:not(.js-ready) .filter-tab.is-active {
 }
 
 .filter-tab.is-active .tab-count {
-  background: rgba(59, 130, 246, 0.32);
+  background: rgba(45, 158, 137, 0.32);
   color: var(--blue-ice);
 }
 
@@ -1052,8 +1053,8 @@ html:not(.js-ready) .filter-tab.is-active {
 }
 
 .category-badge {
-  background: rgba(94, 106, 210, 0.14);
-  border: 1px solid rgba(94, 106, 210, 0.32);
+  background: rgba(45, 158, 137, 0.14);
+  border: 1px solid rgba(45, 158, 137, 0.32);
   color: var(--blue-ice);
 }
 
@@ -1064,8 +1065,8 @@ html:not(.js-ready) .filter-tab.is-active {
 }
 
 .status-badge--active {
-  background: rgba(59, 130, 246, 0.08);
-  border-color: rgba(96, 165, 250, 0.26);
+  background: rgba(45, 158, 137, 0.08);
+  border-color: rgba(88, 192, 172, 0.26);
   color: var(--blue-ice);
 }
 
@@ -1206,7 +1207,7 @@ html:not(.js-ready) .filter-tab.is-active {
   border-radius: 3px 10px 10px 3px;
   overflow: hidden;
   background:
-    radial-gradient(240px circle at 82% 14%, rgba(96, 165, 250, 0.24), transparent 62%),
+    radial-gradient(240px circle at 82% 14%, rgba(88, 192, 172, 0.24), transparent 62%),
     linear-gradient(158deg, #1e4fb8 0%, #15347a 52%, #0e204b 100%);
   border: 1px solid rgba(191, 219, 254, 0.28);
   box-shadow:
@@ -1336,8 +1337,8 @@ html:not(.js-ready) .filter-tab.is-active {
   margin-bottom: 1.25rem;
   border-radius: var(--radius-md);
   background:
-    linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(15, 23, 42, 0.5));
-  border: 1px dashed rgba(96, 165, 250, 0.24);
+    linear-gradient(135deg, rgba(45, 158, 137, 0.08), rgba(15, 23, 42, 0.5));
+  border: 1px dashed rgba(88, 192, 172, 0.24);
 }
 
 .slot-glyph {
@@ -1346,8 +1347,8 @@ html:not(.js-ready) .filter-tab.is-active {
   width: 42px;
   height: 42px;
   border-radius: 11px;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(96, 165, 250, 0.24);
+  background: rgba(45, 158, 137, 0.12);
+  border: 1px solid rgba(88, 192, 172, 0.24);
   color: var(--blue-ice);
 }
 
@@ -1506,8 +1507,8 @@ html:not(.js-ready) .filter-tab.is-active {
   margin-left: auto;
   padding: 0.18rem 0.55rem;
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.18);
-  border: 1px solid rgba(96, 165, 250, 0.35);
+  background: rgba(45, 158, 137, 0.18);
+  border: 1px solid rgba(88, 192, 172, 0.35);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--blue-ice);
@@ -1586,7 +1587,7 @@ html:not(.js-ready) .filter-tab.is-active {
 
 .unlock-btn:hover {
   border-color: var(--border-accent);
-  background: rgba(59, 130, 246, 0.12);
+  background: rgba(45, 158, 137, 0.12);
   transform: translateY(-1px);
 }
 
@@ -1594,8 +1595,8 @@ html:not(.js-ready) .filter-tab.is-active {
   margin-top: 1.4rem;
   padding: 1.15rem 1.25rem;
   border-radius: var(--radius-md);
-  background: rgba(59, 130, 246, 0.08);
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  background: rgba(45, 158, 137, 0.08);
+  border: 1px solid rgba(88, 192, 172, 0.28);
 }
 
 .private-about-text {
@@ -1664,7 +1665,7 @@ html:not(.js-ready) .filter-tab.is-active {
 }
 
 .social-accordion[open] {
-  border-color: rgba(96, 165, 250, 0.3);
+  border-color: rgba(88, 192, 172, 0.3);
 }
 
 .social-accordion-summary {
@@ -1703,8 +1704,8 @@ html:not(.js-ready) .filter-tab.is-active {
   height: 24px;
   padding: 0 7px;
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.14);
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  background: rgba(45, 158, 137, 0.14);
+  border: 1px solid rgba(88, 192, 172, 0.28);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--blue-ice);
@@ -1782,7 +1783,7 @@ html:not(.js-ready) .filter-tab.is-active {
   border-color: var(--blue-light);
   background: rgba(8, 12, 22, 0.9);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+  box-shadow: 0 0 0 3px rgba(45, 158, 137, 0.18);
 }
 
 .field textarea {
@@ -1879,7 +1880,7 @@ html:not(.js-ready) .filter-tab.is-active {
   padding: 0.9rem 1.15rem;
   border-radius: var(--radius-md);
   background: rgba(13, 20, 34, 0.96);
-  border: 1px solid rgba(96, 165, 250, 0.38);
+  border: 1px solid rgba(88, 192, 172, 0.38);
   color: var(--text-primary);
   font-size: 0.88rem;
   line-height: 1.45;
@@ -2000,4 +2001,18 @@ html:not(.js-ready) .filter-tab.is-active {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ==========================================================================
+   Anti-Slop Signature Element: The Studio Margin Rule
+   ========================================================================== */
+.private-about,
+.project-card--featured,
+.social-button--primary {
+  border-left: 3px solid var(--blue-core);
+}
+
+button:active:not(:disabled),
+.social-button:active {
+  transform: scale(0.985);
 }
