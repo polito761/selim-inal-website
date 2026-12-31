@@ -450,7 +450,7 @@
         prin3Label: "Place",
         prin3Val: "Central archive & hub",
         aboutText:
-          "I'm Selim. I write books, build small games, and enjoy trying out new ideas on the web. Whatever I enjoy making—and whatever turns out well—ends up here.",
+          "I'm Selim. I write books, build small games, and enjoy trying out new ideas on the web. Whatever I enjoy making (and whatever turns out well) ends up here.",
         privateLabel: "Private Area:",
         privateBody:
           "Welcome! Here you'll find personal notes, exclusive insights, and direct info for selected contacts.",
@@ -467,7 +467,7 @@
         bookTitle: "General Relationship Code: A Law Book for Interpersonal Connections",
         bookAuthor: "by Selim Inal",
         bookDesc:
-          "A lighthearted yet structured look at human relationships through clear paragraphs—a modern law book about closeness, expectations, and everything in between.",
+          "A lighthearted yet structured look at human relationships through clear paragraphs. A modern law book about closeness, expectations, and everything in between.",
         spec1Label: "Format",
         spec1Val: "Book / Publication",
         spec2Label: "Rating",
@@ -479,12 +479,12 @@
         gameCat: "Games",
         gameTitle: "Wikipedia RPG",
         gameDesc:
-          "An interactive browser RPG built around Wikipedia articles—explore topics, master connections, and rediscover knowledge playfully.",
+          "An interactive browser RPG built around Wikipedia articles. Pick a topic, fight through linked articles, and learn something new along the way.",
         gameBtn: "Play Now",
         emptyState: "No projects have been added to this category yet.",
         linksEyebrow: "03 / Social Media & Links",
         linksHeading: "Connect & Follow",
-        linksSubtitle: "All platforms and channels at a glance — updates, thoughts, and new releases.",
+        linksSubtitle: "All my channels in one place. Updates, thoughts, and new releases.",
         handleAmazon: "Books & Publications",
         handleMedium: "Writing & Articles",
         handlePaypal: "Support",
@@ -550,7 +550,7 @@
         bookTitle: "Allgemeines Beziehungsgesetzbuch: Ein Gesetzbuch für zwischenmenschliche Verbindungen",
         bookAuthor: "von Selim Inal",
         bookDesc:
-          "Zwischenmenschliche Beziehungen mit einem Augenzwinkern und klaren Paragrafen betrachtet – ein modernes Gesetzbuch über Nähe, Erwartungen und all das, was zwischen Menschen passiert.",
+          "Zwischenmenschliche Beziehungen mit einem Augenzwinkern und klaren Paragrafen betrachtet. Ein modernes Gesetzbuch über Nähe, Erwartungen und all das, was zwischen Menschen passiert.",
         spec1Label: "Format",
         spec1Val: "Buch / Veröffentlichung",
         spec2Label: "Bewertung",
@@ -562,12 +562,12 @@
         gameCat: "Spiele",
         gameTitle: "Wikipedia RPG",
         gameDesc:
-          "Ein interaktives Browser-Rollenspiel rund um Wikipedia-Artikel – erkunde Themen, meistere Verknüpfungen und entdecke Wissen spielerisch neu.",
+          "Ein interaktives Browser-Rollenspiel rund um Wikipedia-Artikel. Such dir ein Thema aus, kämpfe dich durch verknüpfte Artikel und lern dabei spielerisch Neues.",
         gameBtn: "Jetzt spielen",
         emptyState: "In dieser Kategorie sind aktuell noch keine Projekte eingetragen.",
         linksEyebrow: "03 / Social Media & Links",
         linksHeading: "Vernetzen & Folgen",
-        linksSubtitle: "Alle Plattformen und Kanäle auf einen Blick – hier teile ich Updates, Gedanken und neue Releases.",
+        linksSubtitle: "Alle meine Kanäle auf einen Blick. Hier teile ich Updates, Gedanken und neue Releases.",
         handleAmazon: "Buch & Veröffentlichungen",
         handleMedium: "Texte & Artikel",
         handlePaypal: "Unterstützen",
