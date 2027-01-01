@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
@@ -201,8 +201,8 @@
             </button>
             <button type="button" class="discipline-row" data-jump-filter="sonstiges">
               <span class="discipline-num">03</span>
-              <span class="discipline-name" id="disc-sonstiges">Sonstiges &amp; Web</span>
-              <span class="discipline-state" id="disc-sonstiges-state">Offen</span>
+              <span class="discipline-name" id="disc-sonstiges">Vocal Analyzer</span>
+              <span class="discipline-state" id="disc-sonstiges-state">Download</span>
             </button>
           </div>
         </aside>
@@ -336,7 +336,7 @@
                 data-filter="sonstiges"
               >
                 <span class="tab-label">Sonstiges</span>
-                <span class="tab-count" data-count-for="sonstiges">0</span>
+                <span class="tab-count" data-count-for="sonstiges">1</span>
               </button>
             </div>
           </div>
@@ -499,6 +499,65 @@
                   >
                     <path d="M7 17 17 7" />
                     <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+          <!-- KARTE 3: SONSTIGES — VOCAL ANALYZER (WINDOWS APP) -->
+          <article
+            class="project-card project-card--game reveal"
+            id="vocal-analyzer"
+            data-category="sonstiges"
+            data-spotlight
+          >
+            <div class="game-visual" aria-hidden="true">
+              <div class="slot-glyph">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="22" />
+                </svg>
+              </div>
+              <span class="slot-code">WINDOWS APP · 12,7 MB</span>
+            </div>
+
+            <div class="slot-body">
+              <div class="project-meta">
+                <span class="category-badge" id="vocal-cat-badge">App &amp; Tools</span>
+                <span class="status-badge status-badge--live">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>Windows 10/11</span>
+                </span>
+              </div>
+
+              <h3 class="project-title" id="vocal-title">Vocal Analyzer</h3>
+              <p class="project-description" id="vocal-description">
+                Gesangs-Analyse-App für Windows mit eigenem C++17-Audio-Kern (Hz/Cent-Erkennung), synchronisierten Lyrics, 12 kombinierbaren Genres, lokalem Fortschritts-Archiv und optionalem KI-Coaching.
+              </p>
+
+              <div class="project-actions">
+                <a
+                  id="vocal-cta"
+                  href="downloads/VocalAnalyzer-Windows-v0.1.0.zip"
+                  download="VocalAnalyzer-Windows-v0.1.0.zip"
+                  class="btn btn-primary"
+                >
+                  <span>Für Windows herunterladen (.zip)</span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
                   </svg>
                 </a>
               </div>
@@ -804,3 +863,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+

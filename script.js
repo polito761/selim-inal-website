@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   "use strict";
 
   const root = document.documentElement;
@@ -438,8 +438,8 @@
         discBuchState: "Live",
         discSpiele: "Wikipedia RPG",
         discSpieleState: "Play",
-        discSonstiges: "Other & Web",
-        discSonstigesState: "Open",
+        discSonstiges: "Vocal Analyzer",
+        discSonstigesState: "Download",
         scrollCue: "SCROLL",
         aboutEyebrow: "01 / About Me",
         aboutHeading: "Writing, Building, Experimenting.",
@@ -521,8 +521,8 @@
         discBuchState: "Live",
         discSpiele: "Wikipedia RPG",
         discSpieleState: "Spielen",
-        discSonstiges: "Sonstiges & Web",
-        discSonstigesState: "Offen",
+        discSonstiges: "Vocal Analyzer",
+        discSonstigesState: "Download",
         scrollCue: "SCROLLEN",
         aboutEyebrow: "01 / Über mich",
         aboutHeading: "Schreiben, Bauen, Ausprobieren.",
@@ -564,6 +564,10 @@
         gameDesc:
           "Ein interaktives Browser-Rollenspiel rund um Wikipedia-Artikel. Such dir ein Thema aus, kämpfe dich durch verknüpfte Artikel und lern dabei spielerisch Neues.",
         gameBtn: "Jetzt spielen",
+        vocalCat: "App & Tools",
+        vocalTitle: "Vocal Analyzer",
+        vocalDesc: "Gesangs-Analyse-App für Windows mit eigenem C++17-Audio-Kern (Hz/Cent-Erkennung), synchronisierten Lyrics, 12 kombinierbaren Genres, lokalem Fortschritts-Archiv und optionalem KI-Coaching.",
+        vocalBtn: "Für Windows herunterladen (.zip)",
         emptyState: "In dieser Kategorie sind aktuell noch keine Projekte eingetragen.",
         linksEyebrow: "03 / Social Media & Links",
         linksHeading: "Vernetzen & Folgen",
@@ -680,6 +684,11 @@
       setText("game-description", t.gameDesc);
       const gameCtaSpan = document.querySelector("#game-cta span");
       if (gameCtaSpan) gameCtaSpan.textContent = t.gameBtn;
+      setText("vocal-cat-badge", t.vocalCat);
+      setText("vocal-title", t.vocalTitle);
+      setText("vocal-description", t.vocalDesc);
+      const vocalCtaSpan = document.querySelector("#vocal-cta span");
+      if (vocalCtaSpan) vocalCtaSpan.textContent = t.vocalBtn;
       setText("empty-state", t.emptyState);
 
       setText("links-eyebrow", t.linksEyebrow);
@@ -781,3 +790,4 @@
     });
   }
 })();
+
