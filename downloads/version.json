@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
-  "downloadUrl": "https://selim-inal-website-me43.vercel.app/downloads/VocalAnalyzer-Windows-v0.2.0.zip",
-  "notes": "Key/Scale Auto-Tune, Lyrics Sync Offset, 3-2-1 Countdown, Progress Chart & Auto-Updater"
+  "version": "0.3.0",
+  "downloadUrl": "https://selim-inal-website-me43.vercel.app/downloads/VocalAnalyzer-Windows-v0.3.0.zip",
+  "notes": "Auto Key & BPM Detection, Line Loop & Punch-In Practice, Vocal Warm-Up Trainer & Score-Card PNG"
 }
