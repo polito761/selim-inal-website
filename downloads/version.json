@@ -1,5 +1,6 @@
 {
   "version": "0.3.0",
   "downloadUrl": "https://selim-inal-website-me43.vercel.app/downloads/VocalAnalyzer-Windows-v0.3.0.zip",
-  "notes": "Auto Key & BPM Detection, Line Loop & Punch-In Practice, Vocal Warm-Up Trainer & Score-Card PNG"
+  "androidDownloadUrl": "https://selim-inal-website-me43.vercel.app/downloads/VocalAnalyzer-Android-v0.3.0.apk",
+  "notes": "Auto Key & BPM Detection, Line Loop & Punch-In Practice, Vocal Warm-Up Trainer, Score-Card PNG & Android APK"
 }
