@@ -450,86 +450,26 @@
             data-category="spiele"
             data-spotlight
           >
-            <div class="game-visual" aria-hidden="true">
-              <div class="slot-glyph">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="6" y1="12" x2="10" y2="12" />
-                  <line x1="8" y1="10" x2="8" y2="14" />
-                  <line x1="15" y1="13" x2="15.01" y2="13" />
-                  <line x1="18" y1="11" x2="18.01" y2="11" />
-                  <rect x="2" y="6" width="20" height="12" rx="4" />
-                </svg>
-              </div>
-              <span class="slot-code">BROWSER RPG · LIVE</span>
-            </div>
-
-            <div class="slot-body">
-              <div class="project-meta">
-                <span class="category-badge" id="game-cat-badge">Spiele</span>
-                <span class="status-badge status-badge--live">
-                  <span class="live-dot" aria-hidden="true"></span>
-                  <span>Live</span>
-                </span>
-              </div>
-
-              <h3 class="project-title" id="game-title">Wikipedia RPG</h3>
-              <p class="project-description" id="game-description">
-                Ein interaktives Browser-Rollenspiel rund um Wikipedia-Artikel. Such dir ein Thema aus, kämpfe dich durch verknüpfte Artikel und lern dabei spielerisch Neues.
-              </p>
-
-              <div class="project-actions">
-                <a
-                  id="game-cta"
-                  href="https://wiki-rpg-seven.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary"
-                >
-                  <span>Jetzt spielen</span>
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7" />
-                    <path d="M7 7h10v10" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-          <!-- KARTE 3: SONSTIGES — VOCAL ANALYZER (WINDOWS APP) -->
-          <article
-            class="project-card project-card--game reveal"
-            id="vocal-analyzer"
-            data-category="sonstiges"
-            data-spotlight
-          >
-            <div class="game-visual game-visual--vocal" aria-hidden="true">
-              <svg class="visual-art" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="14" y="10" width="152" height="100" rx="12" fill="#141816" stroke="#2e3631" stroke-width="1.2"/>
-                <!-- Soundwave bars -->
-                <rect x="30" y="54" width="6" height="20" rx="3" fill="#4f94b8" opacity="0.65"/>
-                <rect x="42" y="42" width="6" height="44" rx="3" fill="#4f94b8" opacity="0.85"/>
-                <rect x="54" y="34" width="6" height="60" rx="3" fill="#3fa36d"/>
-                <rect x="66" y="46" width="6" height="36" rx="3" fill="#4f94b8"/>
-                <!-- Center mic badge -->
-                <circle cx="90" cy="54" r="19" fill="#1f2421" stroke="#f5c542" stroke-width="1.8"/>
-                <rect x="85.5" y="43" width="9" height="15" rx="4.5" fill="#f5c542"/>
-                <path d="M81.5 54a8.5 8.5 0 0 0 17 0" stroke="#f5c542" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="90" y1="62.5" x2="90" y2="66.5" stroke="#f5c542" stroke-width="1.8" stroke-linecap="round"/>
-                <!-- Right wave bars -->
-                <rect x="108" y="44" width="6" height="40" rx="3" fill="#4f94b8"/>
-                <rect x="120" y="32" width="6" height="64" rx="3" fill="#f5c542"/>
-                <rect x="132" y="40" width="6" height="48" rx="3" fill="#3fa36d"/>
-                <rect x="144" y="52" width="6" height="24" rx="3" fill="#4f94b8" opacity="0.7"/>
-                <text x="90" y="100" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#f5c542">440.0 Hz · A4 · C++17</text>
+                                    <div class="game-visual game-visual--vocal" aria-hidden="true">
+              <svg class="visual-art" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="180" height="110" rx="12" fill="#141816" stroke="#2e3631" stroke-width="1.2"/>
+                <!-- Left wave bars (strictly y=32..74, well clear of center mic & bottom text) -->
+                <rect x="26" y="46" width="6" height="16" rx="3" fill="#4f94b8" opacity="0.65"/>
+                <rect x="38" y="38" width="6" height="32" rx="3" fill="#4f94b8" opacity="0.9"/>
+                <rect x="50" y="32" width="6" height="44" rx="3" fill="#3fa36d"/>
+                <rect x="62" y="42" width="6" height="24" rx="3" fill="#4f94b8"/>
+                <!-- Center mic emblem (cx=100, cy=54, r=19 => x=81..119) -->
+                <circle cx="100" cy="54" r="19" fill="#1f2421" stroke="#f5c542" stroke-width="1.8"/>
+                <rect x="95.5" y="43" width="9" height="14" rx="4.5" fill="#f5c542"/>
+                <path d="M91.5 54a8.5 8.5 0 0 0 17 0" stroke="#f5c542" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="100" y1="62.5" x2="100" y2="66.5" stroke="#f5c542" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Right wave bars (x=132..174) -->
+                <rect x="132" y="42" width="6" height="24" rx="3" fill="#4f94b8"/>
+                <rect x="144" y="32" width="6" height="44" rx="3" fill="#f5c542"/>
+                <rect x="156" y="38" width="6" height="32" rx="3" fill="#3fa36d"/>
+                <rect x="168" y="46" width="6" height="16" rx="3" fill="#4f94b8" opacity="0.65"/>
+                <!-- Cleanly separated bottom label (y=102, 26px below bars!) -->
+                <text x="100" y="102" text-anchor="middle" font-family="monospace" font-size="9" fill="#f5c542">440.0 Hz · A4 · C++17</text>
               </svg>
               <span class="slot-code">WINDOWS APP · 12,7 MB</span>
             </div>
@@ -875,5 +815,6 @@
   <script src="script.js"></script>
 </body>
 </html>
+
 
 
