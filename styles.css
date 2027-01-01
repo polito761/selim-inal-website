@@ -2016,3 +2016,11 @@ button:active:not(:disabled),
 .social-button:active {
   transform: scale(0.985);
 }
+/* Custom SVG preview cards for WikiQuest & Vocal Analyzer */
+.visual-art {
+  width: min(190px, 100%);
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+}
