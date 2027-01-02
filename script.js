@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   "use strict";
 
   const root = document.documentElement;
@@ -475,6 +475,7 @@
         spec3Label: "Available on",
         spec3Val: "Amazon",
         bookBtn: "View on Amazon",
+        bookAppBtn: "Open Web App",
         bookHref: "https://www.amazon.de/General-Relationship-Code-Selim-Inal/dp/B0HKV5KPW6",
         gameCat: "Games",
         gameTitle: "Wikipedia RPG",
@@ -558,6 +559,7 @@
         spec3Label: "Erhältlich bei",
         spec3Val: "Amazon",
         bookBtn: "Auf Amazon ansehen",
+        bookAppBtn: "Web-App öffnen",
         bookHref: "https://amzn.eu/d/0gf4ubMh",
         gameCat: "Spiele",
         gameTitle: "Wikipedia RPG",
@@ -568,6 +570,10 @@
         vocalTitle: "Vocal Analyzer",
         vocalDesc: "Gesangs-Analyse-App für Windows mit eigenem C++17-Audio-Kern (Hz/Cent-Erkennung), synchronisierten Lyrics, 12 kombinierbaren Genres, lokalem Fortschritts-Archiv und optionalem KI-Coaching.",
         vocalBtn: "Für Windows herunterladen (.zip)",
+        cursorCat: "App & Tools",
+        cursorTitle: "Cursor Studio",
+        cursorDesc: "All-in-One Custom Builder für Windows: jeden Mauszeiger einzeln oder alle zusammen gestalten (inkl. blaues Schwert, Sci-Fi, Glow & animiertem Lade-Zeiger), eigene Dateien (.png/.cur/.ani) importieren, freie Modelle speichern sowie Icons (.ico) und Wallpaper generieren.",
+        cursorBtn: "Für Windows herunterladen (.zip)",
         emptyState: "In dieser Kategorie sind aktuell noch keine Projekte eingetragen.",
         linksEyebrow: "03 / Social Media & Links",
         linksHeading: "Vernetzen & Folgen",
@@ -675,6 +681,8 @@
         const span = bookCta.querySelector("span");
         if (span) span.textContent = t.bookBtn;
       }
+      const bookAppCtaSpan = document.querySelector("#book-app-cta span");
+      if (bookAppCtaSpan && t.bookAppBtn) bookAppCtaSpan.textContent = t.bookAppBtn;
 
       const socialAmazon = document.getElementById("social-amazon-link");
       if (socialAmazon) socialAmazon.href = t.bookHref;
@@ -689,6 +697,11 @@
       setText("vocal-description", t.vocalDesc);
       const vocalCtaSpan = document.querySelector("#vocal-cta span");
       if (vocalCtaSpan) vocalCtaSpan.textContent = t.vocalBtn;
+      setText("cursor-cat-badge", t.cursorCat);
+      setText("cursor-title", t.cursorTitle);
+      setText("cursor-description", t.cursorDesc);
+      const cursorCtaSpan = document.querySelector("#cursor-cta span");
+      if (cursorCtaSpan && t.cursorBtn) cursorCtaSpan.textContent = t.cursorBtn;
       setText("empty-state", t.emptyState);
 
       setText("links-eyebrow", t.linksEyebrow);
