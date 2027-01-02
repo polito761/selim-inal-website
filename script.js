@@ -479,7 +479,6 @@
         abgbAppTitle: "ABGB — Digital Code & Case Analysis",
         abgbAppDesc: "The General Relationship Code as a web app: all 188 sections with full-text search and clickable cross-references, catalog (A–K), interactive case analysis, and local problem-score calculator.",
         abgbAppBtn: "Open Web App",
-        bookAppBtn: "Open Web App",
         bookHref: "https://www.amazon.de/General-Relationship-Code-Selim-Inal/dp/B0HKV5KPW6",
         gameCat: "Games",
         gameTitle: "Wikipedia RPG",
@@ -567,7 +566,6 @@
         abgbAppTitle: "ABGB — Digitaler Kodex & Fallanalyse",
         abgbAppDesc: "Das Allgemeine Beziehungsgesetzbuch als seriöse Web-App: alle 188 Paragrafen mit Volltextsuche und klickbaren Querverweisen, Bußgeldkatalog (A–K), interaktive Fallanalyse sowie lokaler Problemwert-Rechner.",
         abgbAppBtn: "Web-App öffnen",
-        bookAppBtn: "Web-App öffnen",
         bookHref: "https://amzn.eu/d/0gf4ubMh",
         gameCat: "Spiele",
         gameTitle: "Wikipedia RPG",
@@ -689,8 +687,6 @@
         const span = bookCta.querySelector("span");
         if (span) span.textContent = t.bookBtn;
       }
-      const bookAppCtaSpan = document.querySelector("#book-app-cta span");
-      if (bookAppCtaSpan && t.bookAppBtn) bookAppCtaSpan.textContent = t.bookAppBtn;
 
       const socialAmazon = document.getElementById("social-amazon-link");
       if (socialAmazon) socialAmazon.href = t.bookHref;
