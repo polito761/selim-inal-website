@@ -475,6 +475,10 @@
         spec3Label: "Available on",
         spec3Val: "Amazon",
         bookBtn: "View on Amazon",
+        abgbAppCat: "Book",
+        abgbAppTitle: "ABGB — Digital Code & Case Analysis",
+        abgbAppDesc: "The General Relationship Code as a web app: all 188 sections with full-text search and clickable cross-references, catalog (A–K), interactive case analysis, and local problem-score calculator.",
+        abgbAppBtn: "Open Web App",
         bookAppBtn: "Open Web App",
         bookHref: "https://www.amazon.de/General-Relationship-Code-Selim-Inal/dp/B0HKV5KPW6",
         gameCat: "Games",
@@ -559,6 +563,10 @@
         spec3Label: "Erhältlich bei",
         spec3Val: "Amazon",
         bookBtn: "Auf Amazon ansehen",
+        abgbAppCat: "Buch",
+        abgbAppTitle: "ABGB — Digitaler Kodex & Fallanalyse",
+        abgbAppDesc: "Das Allgemeine Beziehungsgesetzbuch als seriöse Web-App: alle 188 Paragrafen mit Volltextsuche und klickbaren Querverweisen, Bußgeldkatalog (A–K), interaktive Fallanalyse sowie lokaler Problemwert-Rechner.",
+        abgbAppBtn: "Web-App öffnen",
         bookAppBtn: "Web-App öffnen",
         bookHref: "https://amzn.eu/d/0gf4ubMh",
         gameCat: "Spiele",
@@ -687,6 +695,11 @@
       const socialAmazon = document.getElementById("social-amazon-link");
       if (socialAmazon) socialAmazon.href = t.bookHref;
 
+      setText("abgb-app-cat-badge", t.abgbAppCat);
+      setText("abgb-app-title", t.abgbAppTitle);
+      setText("abgb-app-description", t.abgbAppDesc);
+      const abgbAppCtaSpan = document.querySelector("#abgb-app-cta span");
+      if (abgbAppCtaSpan && t.abgbAppBtn) abgbAppCtaSpan.textContent = t.abgbAppBtn;
       setText("game-cat-badge", t.gameCat);
       setText("game-title", t.gameTitle);
       setText("game-description", t.gameDesc);
