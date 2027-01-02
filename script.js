@@ -485,6 +485,23 @@
         gameDesc:
           "An interactive browser RPG built around Wikipedia articles. Pick a topic, fight through linked articles, and learn something new along the way.",
         gameBtn: "Play Now",
+        peelDesc: "Original RPG (Godot 4) with story, boss fights, original lore, and a save system — available for Windows, demo, and Android on itch.io.",
+        peelBtn: "View on itch.io",
+        dreamDesc: "Atmospheric indie adventure on itch.io — dark mood, narrative focus, and a distinct game world.",
+        dreamBtn: "Play on itch.io",
+        eelDesc: "Original simulation game on itch.io centered on chaos, timing, and surprising mechanics.",
+        eelBtn: "View on itch.io",
+        flankDesc: "Fast-paced indie platformer on itch.io — precise jumps, fluid movement, and tight levels.",
+        flankBtn: "Play on itch.io",
+        vocalCat: "App & Tools",
+        vocalTitle: "Vocal Analyzer",
+        vocalDesc: "Singing analysis app for Windows with a custom C++17 audio core (Hz/cent detection), synced lyrics, piano roll, and score export.",
+        vocalBtn: "Download for Windows (.zip)",
+        vocalAndroidBtn: "Android App (.apk · 20 MB)",
+        cursorCat: "App & Tools",
+        cursorTitle: "Cursor Studio",
+        cursorDesc: "All-in-One custom cursor builder for Windows: design every mouse pointer individually or together and install directly.",
+        cursorBtn: "Download for Windows (.zip)",
         emptyState: "No projects have been added to this category yet.",
         linksEyebrow: "03 / Social Media & Links",
         linksHeading: "Connect & Follow",
@@ -572,6 +589,15 @@
         gameDesc:
           "Ein interaktives Browser-Rollenspiel rund um Wikipedia-Artikel. Such dir ein Thema aus, kämpfe dich durch verknüpfte Artikel und lern dabei spielerisch Neues.",
         gameBtn: "Jetzt spielen",
+        peelDesc: "Eigenes Rollenspiel (Godot 4) mit Story, Bosskämpfen, eigener Lore und Speicher-System – verfügbar für Windows, Demo und Android auf itch.io.",
+        peelBtn: "Auf itch.io ansehen",
+        dreamDesc: "Atmosphärisches Indie-Adventure auf itch.io – düstere Stimmung, erzählerischer Fokus und eigenständige Spielwelt.",
+        dreamBtn: "Auf itch.io spielen",
+        eelDesc: "Eigenes Simulations-Spiel auf itch.io rund um Chaos, Timing und überraschende Spielmechaniken.",
+        eelBtn: "Auf itch.io ansehen",
+        flankDesc: "Schneller Indie-Platformer auf itch.io – präzise Sprünge, flüssiges Movement und knackige Level.",
+        flankBtn: "Auf itch.io spielen",
+        vocalAndroidBtn: "Android App (.apk · 20 MB)",
         vocalCat: "App & Tools",
         vocalTitle: "Vocal Analyzer",
         vocalDesc: "Gesangs-Analyse-App für Windows mit eigenem C++17-Audio-Kern (Hz/Cent-Erkennung), synchronisierten Lyrics, 12 kombinierbaren Genres, lokalem Fortschritts-Archiv und optionalem KI-Coaching.",
@@ -701,6 +727,20 @@
       setText("game-description", t.gameDesc);
       const gameCtaSpan = document.querySelector("#game-cta span");
       if (gameCtaSpan) gameCtaSpan.textContent = t.gameBtn;
+      setText("peel-cat-badge", t.gameCat);
+      setText("peel-description", t.peelDesc);
+      setText("peel-cta-label", t.peelBtn);
+      setText("dream-cat-badge", t.gameCat);
+      setText("dream-description", t.dreamDesc);
+      setText("dream-cta-label", t.dreamBtn);
+      setText("eel-cat-badge", t.gameCat);
+      setText("eel-description", t.eelDesc);
+      setText("eel-cta-label", t.eelBtn);
+      setText("flank-cat-badge", t.gameCat);
+      setText("flank-description", t.flankDesc);
+      setText("flank-cta-label", t.flankBtn);
+      const vocalAndroidSpan = document.querySelector("#vocal-android-cta span");
+      if (vocalAndroidSpan && t.vocalAndroidBtn) vocalAndroidSpan.textContent = t.vocalAndroidBtn;
       setText("vocal-cat-badge", t.vocalCat);
       setText("vocal-title", t.vocalTitle);
       setText("vocal-description", t.vocalDesc);
